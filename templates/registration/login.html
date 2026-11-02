@@ -1,26 +1,20 @@
-{% extends "base.html" %}
+{% extends "auth_base.html" %}
 
 {% block title %}Log in{% endblock %}
+{% block heading %}Welcome back{% endblock %}
+{% block subheading %}<p class="text-sm text-slate-500 mt-1.5">Log in to continue to GameKiro</p>{% endblock %}
 
 {% block content %}
-<div class="max-w-sm mx-auto">
-    <h1 class="text-2xl font-bold mb-6">Log in</h1>
-    <form method="post" class="space-y-4">
-        {% csrf_token %}
-        {{ form.non_field_errors }}
-        {% for field in form %}
-        <div>
-            <label class="block text-sm font-medium mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
-            {{ field }}
-            {{ field.errors }}
-        </div>
-        {% endfor %}
-        <input type="hidden" name="next" value="{{ next }}">
-        <button type="submit" class="w-full rounded bg-slate-900 text-white py-2 text-sm">Log in</button>
-    </form>
-    <div class="mt-4 text-sm flex justify-between">
-        <a href="{% url 'accounts:signup' %}" class="underline">Create an account</a>
-        <a href="{% url 'password_reset' %}" class="underline">Forgot password?</a>
-    </div>
+<form method="post">
+    {% csrf_token %}
+    {% include "_auth_form_fields.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="w-full rounded-md bg-slate-900 text-white py-2.5 text-sm font-medium hover:bg-slate-700 transition">
+        Log in
+    </button>
+</form>
+<div class="mt-6 flex items-center justify-between text-sm">
+    <a href="{% url 'password_reset' %}" class="text-slate-500 hover:text-slate-900 underline underline-offset-2">Forgot password?</a>
+    <a href="{% url 'accounts:signup' %}" class="font-medium text-slate-900 hover:underline underline-offset-2">Create account</a>
 </div>
 {% endblock %}
