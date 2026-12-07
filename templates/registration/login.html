@@ -2,19 +2,19 @@
 
 {% block title %}Log in{% endblock %}
 {% block heading %}Welcome back{% endblock %}
-{% block subheading %}<p class="text-sm text-slate-500 mt-1.5">Log in to continue to GameKiro</p>{% endblock %}
+{% block subheading %}<p class="mt-1.5 text-sm text-text-secondary">Log in to continue to GameKiro</p>{% endblock %}
 
 {% block content %}
 <form method="post">
     {% csrf_token %}
     {% include "_auth_form_fields.html" %}
     <input type="hidden" name="next" value="{{ next }}">
-    <button type="submit" class="w-full rounded-md bg-slate-900 text-white py-2.5 text-sm font-medium hover:bg-slate-700 transition">
+    <button type="submit" class="w-full rounded-lg bg-accent-start py-2.5 text-sm font-bold text-text-primary transition hover:brightness-110">
         Log in
     </button>
 </form>
 <div class="mt-6 flex items-center justify-between text-sm">
-    <a href="{% url 'password_reset' %}" class="text-slate-500 hover:text-slate-900 underline underline-offset-2">Forgot password?</a>
-    <a href="{% url 'accounts:signup' %}" class="font-medium text-slate-900 hover:underline underline-offset-2">Create account</a>
+    <a href="{% url 'password_reset' %}" class="text-text-secondary underline underline-offset-2 hover:text-text-primary">Forgot password?</a>
+    <a href="{% url 'accounts:signup' %}" class="font-medium text-text-primary underline underline-offset-2 hover:text-accent-end">Create account</a>
 </div>
 {% endblock %}

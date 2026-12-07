@@ -5,6 +5,8 @@ from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
+from games.models import Game
+
 from .models import OrganizerProfile, Tournament, TournamentParticipant
 
 
@@ -13,13 +15,18 @@ def make_organizer(username="organizer", status=OrganizerProfile.STATUS_APPROVED
     return OrganizerProfile.objects.create(user=user, display_name=username, status=status)
 
 
+def make_game(title="Test Game"):
+    return Game.objects.create(title=title, slug=title.lower().replace(" ", "-"))
+
+
 def make_tournament(organizer, starts_in_hours=1, duration_hours=1, max_players=4, **kwargs):
     now = timezone.now()
+    game = kwargs.pop("game", None) or make_game()
     return Tournament.objects.create(
         organizer=organizer,
+        game=game,
         title=kwargs.pop("title", "Test Cup"),
         slug=kwargs.pop("slug", "test-cup"),
-        game_title=kwargs.pop("game_title", "Test Game"),
         max_players=max_players,
         starts_at=now + timedelta(hours=starts_in_hours),
         ends_at=now + timedelta(hours=starts_in_hours + duration_hours),

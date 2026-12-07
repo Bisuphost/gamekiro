@@ -2,8 +2,11 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+from core.models import TimestampedModel
+from games.models import Game
 
-class OrganizerProfile(models.Model):
+
+class OrganizerProfile(TimestampedModel):
     STATUS_PENDING = "pending"
     STATUS_APPROVED = "approved"
     STATUS_REJECTED = "rejected"
@@ -19,11 +22,10 @@ class OrganizerProfile(models.Model):
     display_name = models.CharField(max_length=100)
     about = models.TextField(blank=True)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default=STATUS_PENDING)
-    applied_at = models.DateTimeField(auto_now_add=True)
     reviewed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        ordering = ["-applied_at"]
+        ordering = ["-created_at"]
 
     def __str__(self):
         return self.display_name
@@ -33,13 +35,13 @@ class OrganizerProfile(models.Model):
         return self.status == self.STATUS_APPROVED
 
 
-class Tournament(models.Model):
+class Tournament(TimestampedModel):
     organizer = models.ForeignKey(
         OrganizerProfile, on_delete=models.CASCADE, related_name="tournaments"
     )
+    game = models.ForeignKey(Game, on_delete=models.PROTECT, related_name="tournaments")
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True)
-    game_title = models.CharField(max_length=120)
     platform = models.CharField(max_length=60, blank=True)
     description = models.TextField(blank=True)
     rules = models.TextField(blank=True)
@@ -49,7 +51,6 @@ class Tournament(models.Model):
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField()
     is_cancelled = models.BooleanField(default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["starts_at"]
@@ -95,17 +96,16 @@ class Tournament(models.Model):
         return self.is_participant(user)
 
 
-class TournamentParticipant(models.Model):
+class TournamentParticipant(TimestampedModel):
     tournament = models.ForeignKey(
         Tournament, on_delete=models.CASCADE, related_name="participants"
     )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="tournament_entries"
     )
-    joined_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["joined_at"]
+        ordering = ["created_at"]
         constraints = [
             models.UniqueConstraint(fields=["tournament", "user"], name="unique_tournament_entry")
         ]

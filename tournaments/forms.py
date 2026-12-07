@@ -1,5 +1,7 @@
 from django import forms
 
+from games.models import Game
+
 from .models import OrganizerProfile, Tournament
 
 
@@ -12,6 +14,7 @@ class OrganizerApplicationForm(forms.ModelForm):
 
 
 class TournamentForm(forms.ModelForm):
+    game = forms.ModelChoiceField(queryset=Game.objects.order_by("title"))
     starts_at = forms.DateTimeField(
         input_formats=["%Y-%m-%dT%H:%M"],
         widget=forms.DateTimeInput(attrs={"type": "datetime-local"}),
@@ -25,7 +28,7 @@ class TournamentForm(forms.ModelForm):
         model = Tournament
         fields = [
             "title",
-            "game_title",
+            "game",
             "platform",
             "description",
             "rules",
@@ -40,7 +43,6 @@ class TournamentForm(forms.ModelForm):
             "rules": forms.Textarea(attrs={"rows": 4}),
         }
         labels = {
-            "game_title": "Game",
             "room_code": "Room code",
             "room_password": "Room password",
         }

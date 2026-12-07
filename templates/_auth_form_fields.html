@@ -1,6 +1,6 @@
 {% load widget_tweaks %}
 {% if form.non_field_errors %}
-<div class="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+<div class="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
     {% for error in form.non_field_errors %}
     <p>{{ error }}</p>
     {% endfor %}
@@ -8,13 +8,13 @@
 {% endif %}
 {% for field in form %}
 <div class="mb-4">
-    <label class="block text-sm font-medium text-slate-700 mb-1.5" for="{{ field.id_for_label }}">{{ field.label }}</label>
-    {{ field|add_class:"w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition" }}
+    <label class="mb-1.5 block text-sm font-medium text-text-secondary" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field|add_class:"w-full rounded-lg border border-border-subtle bg-surface px-3 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end transition" }}
     {% if field.help_text %}
-    <div class="text-xs text-slate-500 mt-1.5">{{ field.help_text }}</div>
+    <div class="mt-1.5 text-xs text-text-secondary">{{ field.help_text }}</div>
     {% endif %}
     {% for error in field.errors %}
-    <p class="text-sm text-red-600 mt-1.5">{{ error }}</p>
+    <p class="mt-1.5 text-sm text-red-400">{{ error }}</p>
     {% endfor %}
 </div>
 {% endfor %}
