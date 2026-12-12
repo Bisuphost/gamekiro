@@ -40,7 +40,7 @@
         </label>
     </div>
     {% for error in form.agree_to_terms.errors %}<p class="mb-4 text-sm text-danger">{{ error }}</p>{% endfor %}
-    {% button variant="primary" size="lg" type="submit" css_class="w-full" %}Sign up{% endbutton %}
+    {% button variant="primary" size="md" type="submit" css_class="w-full" %}Sign up{% endbutton %}
 </form>
 <div class="mt-6 text-center text-sm">
     <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="font-medium text-text-primary underline underline-offset-2 hover:text-accent-end">Already have an account? Log in</a>

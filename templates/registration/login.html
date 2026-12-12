@@ -17,7 +17,7 @@
     {% csrf_token %}
     {% include "_auth_form_fields.html" %}
     <input type="hidden" name="next" value="{{ next }}">
-    {% button variant="primary" size="lg" type="submit" css_class="w-full" %}Log in{% endbutton %}
+    {% button variant="primary" size="md" type="submit" css_class="w-full" %}Log in{% endbutton %}
 </form>
 <div class="mt-6 flex items-center justify-between text-sm">
     <a href="{% url 'password_reset' %}" class="text-text-secondary underline underline-offset-2 hover:text-text-primary">Forgot password?</a>
