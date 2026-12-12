@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load marketplace_tags %}
+{% load ui_tags %}
 
 {% block title %}Store Dashboard | GameKiro{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
@@ -26,38 +27,43 @@
     <div class="glass-panel rounded-xl border border-border-subtle/60 p-4">
         <h2 class="text-sm font-bold uppercase tracking-wide text-text-secondary">Kill switches</h2>
         <div class="mt-3 flex flex-wrap gap-3">
+            {% comment %}
+            These submit the enclosing form, which {% templatetag openblock %} chip {% templatetag closeblock %}
+            can't express (it always renders type="button") — hand-coded with the
+            literal chip classes instead.
+            {% endcomment %}
             <form method="post" action="{% url 'marketplace:manage_killswitch' %}">
                 {% csrf_token %}
                 <input type="hidden" name="field" value="marketplace_enabled">
-                <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-bold text-text-primary hover:bg-surface">
+                <button type="submit" class="chip{% if settings.marketplace_enabled %} is-selected{% endif %}" aria-pressed="{{ settings.marketplace_enabled|yesno:'true,false' }}">
                     marketplace_enabled: {{ settings.marketplace_enabled }}
                 </button>
             </form>
             <form method="post" action="{% url 'marketplace:manage_killswitch' %}">
                 {% csrf_token %}
                 <input type="hidden" name="field" value="purchases_enabled">
-                <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-bold text-text-primary hover:bg-surface">
+                <button type="submit" class="chip{% if settings.purchases_enabled %} is-selected{% endif %}" aria-pressed="{{ settings.purchases_enabled|yesno:'true,false' }}">
                     purchases_enabled: {{ settings.purchases_enabled }}
                 </button>
             </form>
             <form method="post" action="{% url 'marketplace:manage_killswitch' %}">
                 {% csrf_token %}
                 <input type="hidden" name="field" value="fulfillment_enabled">
-                <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-bold text-text-primary hover:bg-surface">
+                <button type="submit" class="chip{% if settings.fulfillment_enabled %} is-selected{% endif %}" aria-pressed="{{ settings.fulfillment_enabled|yesno:'true,false' }}">
                     fulfillment_enabled: {{ settings.fulfillment_enabled }}
                 </button>
             </form>
             <form method="post" action="{% url 'marketplace:manage_killswitch' %}">
                 {% csrf_token %}
                 <input type="hidden" name="field" value="stripe_enabled">
-                <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-bold text-text-primary hover:bg-surface">
+                <button type="submit" class="chip{% if settings.stripe_enabled %} is-selected{% endif %}" aria-pressed="{{ settings.stripe_enabled|yesno:'true,false' }}">
                     stripe_enabled: {{ settings.stripe_enabled }}
                 </button>
             </form>
             <form method="post" action="{% url 'marketplace:manage_killswitch' %}">
                 {% csrf_token %}
                 <input type="hidden" name="field" value="paypal_enabled">
-                <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-bold text-text-primary hover:bg-surface">
+                <button type="submit" class="chip{% if settings.paypal_enabled %} is-selected{% endif %}" aria-pressed="{{ settings.paypal_enabled|yesno:'true,false' }}">
                     paypal_enabled: {{ settings.paypal_enabled }}
                 </button>
             </form>
@@ -87,8 +93,7 @@
         </div>
     </div>
 
-    <a href="{% url 'marketplace:manage_import_inventory' %}" class="inline-flex rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent hover:bg-accent-hover">
-        Import inventory
-    </a>
+    {% url 'marketplace:manage_import_inventory' as import_url %}
+    {% button variant="primary" size="md" href=import_url %}Import inventory{% endbutton %}
 </div>
 {% endblock %}

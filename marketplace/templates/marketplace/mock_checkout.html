@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load marketplace_tags %}
+{% load ui_tags %}
 
 {% block title %}Mock Payment | GameKiro Store{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
@@ -18,16 +19,12 @@
             <form method="post">
                 {% csrf_token %}
                 <input type="hidden" name="outcome" value="succeed">
-                <button type="submit" class="w-full rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
-                    Simulate successful payment
-                </button>
+                {% button variant="primary" size="md" type="submit" css_class="w-full" %}Simulate successful payment{% endbutton %}
             </form>
             <form method="post">
                 {% csrf_token %}
                 <input type="hidden" name="outcome" value="fail">
-                <button type="submit" class="w-full rounded-lg border border-border-subtle px-4 py-2 text-sm font-bold text-text-primary hover:bg-surface">
-                    Simulate failed payment
-                </button>
+                {% button variant="secondary" size="md" type="submit" css_class="w-full" %}Simulate failed payment{% endbutton %}
             </form>
         </div>
     </div>

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load marketplace_tags %}
+{% load ui_tags %}
 
 {% block title %}Invoice {{ order.reference }} | GameKiro Store{% endblock %}
 {% block extra_head %}
@@ -18,10 +19,7 @@
             <h1 class="text-2xl font-bold text-text-primary">Invoice</h1>
             <p class="mt-1 text-sm text-text-secondary">Order {{ order.reference }} &middot; Paid {{ order.paid_at|date:"M j, Y, P" }}</p>
         </div>
-        <button type="button" onclick="window.print()"
-                class="no-print shrink-0 rounded-lg border border-border-subtle bg-surface px-4 py-2 text-sm font-bold text-text-primary transition hover:border-accent-end/40 hover:bg-surface-elevated">
-            Print / Save as PDF
-        </button>
+        {% button variant="secondary" size="md" type="button" onclick="window.print()" css_class="no-print shrink-0" %}Print / Save as PDF{% endbutton %}
     </div>
 
     <div class="glass-panel space-y-1 rounded-xl border border-border-subtle/60 p-4 text-sm">

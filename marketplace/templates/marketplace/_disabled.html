@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load ui_tags %}
 
 {% block title %}Store Unavailable | GameKiro{% endblock %}
 
@@ -9,9 +10,8 @@
         {{ message|default:"We're doing some maintenance on the GameKiro store. Please check back soon." }}
     </p>
     <div class="mt-6">
-        <a href="{% url 'core:home' %}" class="inline-flex rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
-            Back to GameKiro
-        </a>
+        {% url 'core:home' as home_url %}
+        {% button variant="secondary" href=home_url %}Back to GameKiro{% endbutton %}
     </div>
 </div>
 {% endblock %}

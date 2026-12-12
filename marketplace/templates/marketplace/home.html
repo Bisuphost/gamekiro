@@ -4,6 +4,8 @@
 
 {% block meta_description %}Buy verified game keys on GameKiro Store for the best prices across every platform.{% endblock %}
 
+{% load ui_tags %}
+
 {% block content %}
 <div class="space-y-6 sm:space-y-10">
     <section class="glass-panel rounded-2xl border border-border-subtle/60 p-4 sm:p-8">
@@ -13,9 +15,8 @@
             Browse digital keys for the games you already love in the community.
         </p>
         <div class="mt-3 flex flex-wrap gap-3 sm:mt-6">
-            <a href="{% url 'marketplace:browse' %}" class="rounded-lg bg-accent-start px-3 py-1.5 text-sm font-bold text-on-accent transition hover:bg-accent-hover sm:px-4 sm:py-2">
-                Browse the store
-            </a>
+            {% url 'marketplace:browse' as browse_url %}
+            {% button variant="primary" size="md" href=browse_url %}Browse the store{% endbutton %}
         </div>
     </section>
 

@@ -76,15 +76,15 @@
                 <h2 class="text-sm font-bold text-text-primary">Finish your profile</h2>
                 <p class="mt-0.5 text-xs text-text-secondary">{{ profile_onboarding.done_count }} of {{ profile_onboarding.total }} done</p>
             </div>
+            {% load ui_tags %}
             <form method="post" action="{% url 'accounts:onboarding-dismiss' %}"
                   hx-post="{% url 'accounts:onboarding-dismiss' %}" hx-target="#onboarding-card" hx-swap="outerHTML">
                 {% csrf_token %}
-                <button type="submit" aria-label="Dismiss"
-                        class="flex h-8 w-8 items-center justify-center rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary">
+                {% button variant="ghost" size="icon" type="submit" aria_label="Dismiss" %}
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                     </svg>
-                </button>
+                {% endbutton %}
             </form>
         </div>
         <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-elevated">

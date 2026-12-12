@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
+{% load ui_tags %}
 
 {% block title %}Edit profile{% endblock %}
 
@@ -25,8 +26,8 @@
     </div>
     {% endfor %}
     <div class="flex items-center gap-3">
-        <button type="submit" class="rounded-lg bg-accent-start text-on-accent py-2 px-4 text-sm font-bold hover:bg-accent-hover transition">Save profile</button>
-        <a href="{% url 'accounts:profile-detail' request.user.username %}" class="text-sm text-text-secondary underline underline-offset-2 hover:text-text-primary">Cancel</a>
+        {% button variant="primary" size="md" type="submit" %}Save profile{% endbutton %}
+        <a href="{% url 'accounts:profile-detail' request.user.username %}" class="inline-flex min-h-11 items-center text-sm text-text-secondary underline underline-offset-2 hover:text-text-primary">Cancel</a>
     </div>
 </form>
 {% endblock %}

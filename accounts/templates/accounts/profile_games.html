@@ -1,4 +1,5 @@
 {% load widget_tweaks %}
+{% load ui_tags %}
 <section class="mt-8 border-t border-border-subtle pt-6">
     <div class="mb-4 flex items-center justify-between gap-4">
         <h2 class="text-xl font-bold text-text-primary">Games I Play</h2>
@@ -19,7 +20,7 @@
             {{ profile_game_form.game }}
         </div>
         {{ profile_game_form.status|add_class:"rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
-        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">Add game</button>
+        {% button variant="primary" size="md" type="submit" %}Add game{% endbutton %}
         {% for error in profile_game_form.game.errors %}<p class="text-sm text-danger sm:col-span-3">{{ error }}</p>{% endfor %}
     </form>
     <script>
@@ -64,11 +65,11 @@
                     <select name="status" class="min-w-0 flex-1 rounded-lg border border-border-input bg-surface px-2 py-1 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-end">
                         {% for value, label in profile_game.STATUS_CHOICES %}<option value="{{ value }}"{% if value == profile_game.status %} selected{% endif %}>{{ label }}</option>{% endfor %}
                     </select>
-                    <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1 text-sm text-text-secondary hover:bg-surface hover:text-text-primary">Update</button>
+                    {% button variant="secondary" size="sm" type="submit" %}Update{% endbutton %}
                 </form>
                 <form method="post" action="{% url 'accounts:profile-game-remove' profile_game.pk %}" onsubmit="return confirm('Remove this game from your profile?');">
                     {% csrf_token %}
-                    <button type="submit" class="rounded-lg border border-danger/40 px-3 py-1 text-sm text-danger hover:bg-danger/10">Remove</button>
+                    {% button variant="danger" size="sm" type="submit" %}Remove{% endbutton %}
                 </form>
             </div>
             {% endif %}

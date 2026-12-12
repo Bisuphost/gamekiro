@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load ui_tags %}
 
 {% block title %}Tournaments{% endblock %}
 
@@ -9,21 +10,26 @@
         <p class="mt-1 text-sm text-text-secondary">Compete, spectate, or run your own bracket.</p>
     </div>
     {% if user.is_authenticated %}
-    <a href="{% url 'tournaments:tournament_create' %}"
-       class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
+    {% url 'tournaments:tournament_create' as tournament_create_url %}
+    {% button variant="primary" size="md" href=tournament_create_url css_class="shrink-0" %}
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
         </svg>
         List a tournament
-    </a>
+    {% endbutton %}
     {% else %}
-    <a href="{% url 'login' %}?next={% url 'tournaments:tournament_create' %}"
-       class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-4 py-2 text-sm font-bold text-text-primary transition hover:border-accent-end/40 hover:bg-surface-elevated">
+    {% url 'login' as login_url %}
+    {% url 'tournaments:tournament_create' as tournament_create_url %}
+    {% with next_enc=tournament_create_url|urlencode %}
+    {% with login_with_next=login_url|add:"?next="|add:next_enc %}
+    {% button variant="secondary" size="md" href=login_with_next css_class="shrink-0" %}
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H3" />
         </svg>
         Log in to list a tournament
-    </a>
+    {% endbutton %}
+    {% endwith %}
+    {% endwith %}
     {% endif %}
 </div>
 

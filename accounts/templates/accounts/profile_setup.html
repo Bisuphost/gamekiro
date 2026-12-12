@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
+{% load ui_tags %}
 
 {% block title %}Complete your profile{% endblock %}
 
@@ -31,8 +32,8 @@
         {% endfor %}
 
         <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-between">
-            <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-accent-start px-4 py-2.5 text-sm font-bold text-on-accent hover:bg-accent-hover transition">Save profile</button>
-            <button type="submit" name="skip" value="1" class="inline-flex items-center justify-center rounded-lg border border-border-subtle px-4 py-2.5 text-sm font-medium text-text-secondary hover:bg-surface hover:text-text-primary transition">Skip for now</button>
+            {% button variant="primary" size="lg" type="submit" css_class="w-full sm:w-auto" %}Save profile{% endbutton %}
+            {% button variant="secondary" size="md" type="submit" name="skip" value="1" css_class="w-full sm:w-auto" %}Skip for now{% endbutton %}
         </div>
     </form>
 </div>

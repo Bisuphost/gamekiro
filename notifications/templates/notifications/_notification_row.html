@@ -1,3 +1,4 @@
+{% load ui_tags %}
 <div id="notification-{{ notification.pk }}" class="flex items-start gap-3 p-4 {% if not notification.is_read %}bg-surface-elevated/60{% endif %}">
     {% if not notification.is_read %}
     <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent-end"></span>
@@ -44,7 +45,7 @@
           hx-target="#notification-{{ notification.pk }}" hx-swap="outerHTML">
         {% csrf_token %}
         <input type="hidden" name="page" value="{{ page_number }}">
-        <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-bold text-text-secondary transition hover:border-accent-start/50 hover:bg-surface-elevated hover:text-text-primary">Mark read</button>
+        {% button variant="ghost" size="sm" type="submit" %}Mark read{% endbutton %}
     </form>
     {% endif %}
 </div>
