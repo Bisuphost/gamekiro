@@ -10,3 +10,4 @@ class ArticleAdmin(admin.ModelAdmin):
     search_fields = ["title", "summary", "body"]
     prepopulated_fields = {"slug": ("title",)}
     date_hierarchy = "published_at"
+    autocomplete_fields = ["linked_thread", "linked_category"]

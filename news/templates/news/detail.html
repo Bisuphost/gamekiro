@@ -15,7 +15,7 @@
 {% block content %}
 <article class="mx-auto max-w-3xl">
     <div class="mb-4 text-sm text-text-secondary">
-        <a href="{% url 'news:list' %}" class="hover:text-text-primary">News</a>
+        <a href="{% url 'news:list' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">News</a>
         <span class="mx-1">/</span>
         {{ article.title }}
     </div>
@@ -36,5 +36,26 @@
     </p>
 
     <div class="mt-6 whitespace-pre-line leading-7 text-text-primary">{{ article.body }}</div>
+
+    <div class="mt-8 border-t border-border-subtle/60 pt-6">
+        <a href="{{ discuss_url }}"
+           class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent-start px-4 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
+            Discuss in forum
+        </a>
+    </div>
+
+    {% if other_articles %}
+    <div class="mt-10">
+        <h2 class="mb-3 flex items-center gap-2 text-base font-bold text-text-primary">
+            <span class="section-accent-bar"></span>
+            More news
+        </h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {% for other_article in other_articles %}
+                {% include "components/news_card.html" with article=other_article %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
 </article>
 {% endblock %}

@@ -7,6 +7,7 @@ from .models import Category, Post, PostImage, Thread
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ["name", "slug", "order"]
     prepopulated_fields = {"slug": ("name",)}
+    search_fields = ["name"]
 
 
 @admin.register(Thread)
@@ -15,6 +16,7 @@ class ThreadAdmin(admin.ModelAdmin):
     list_filter = ["category", "is_pinned", "is_locked"]
     list_editable = ["is_pinned", "is_locked"]
     prepopulated_fields = {"slug": ("title",)}
+    search_fields = ["title"]
 
 
 @admin.register(Post)

@@ -23,6 +23,22 @@ class Article(TimestampedModel):
     )
     is_published = models.BooleanField(default=False)
     published_at = models.DateTimeField(default=timezone.now)
+    linked_thread = models.ForeignKey(
+        "forum.Thread",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        help_text="Forum thread to send \"Discuss in forum\" readers to directly.",
+    )
+    linked_category = models.ForeignKey(
+        "forum.Category",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        help_text="Forum category to send readers to when there's no linked thread yet.",
+    )
 
     class Meta:
         ordering = ["-published_at"]
