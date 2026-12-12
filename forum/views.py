@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import F
+from django.db.models import Count, F
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -42,7 +42,7 @@ POSTS_PER_PAGE = 20
 
 
 def category_list(request):
-    categories = Category.objects.all()
+    categories = Category.objects.annotate(thread_count=Count("threads"))
     return render(request, "forum/category_list.html", {"categories": categories})
 
 
@@ -178,6 +178,7 @@ def thread_create(request, category_slug):
                 Post.objects.create(
                     thread=thread, author=request.user, body=form.cleaned_data["body"]
                 )
+            messages.success(request, "Thread posted.")
             return redirect(
                 "forum:thread_detail", category_slug=category.slug, thread_slug=thread.slug
             )
@@ -208,6 +209,7 @@ def thread_create_any(request):
                 Post.objects.create(
                     thread=thread, author=request.user, body=form.cleaned_data["body"]
                 )
+            messages.success(request, "Thread posted.")
             return redirect(
                 "forum:thread_detail", category_slug=category.slug, thread_slug=thread.slug
             )
@@ -244,6 +246,7 @@ def post_create(request, category_slug, thread_slug):
                 verb=Notification.Verb.THREAD_REPLY,
                 target=post,
             )
+        messages.success(request, "Reply posted.")
     else:
         messages.error(request, "Couldn't post your reply — please check the form.")
     return redirect("forum:thread_detail", category_slug=category_slug, thread_slug=thread_slug)

@@ -23,11 +23,11 @@
     {% if threads.has_other_pages %}
     <div class="mt-6 flex items-center gap-4 text-sm text-text-secondary">
         {% if threads.has_previous %}
-        <a href="?q={{ query }}&page={{ threads.previous_page_number }}" class="hover:text-text-primary">Previous</a>
+        <a href="?q={{ query }}&page={{ threads.previous_page_number }}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Previous</a>
         {% endif %}
         <span>Page {{ threads.number }} of {{ threads.paginator.num_pages }}</span>
         {% if threads.has_next %}
-        <a href="?q={{ query }}&page={{ threads.next_page_number }}" class="hover:text-text-primary">Next</a>
+        <a href="?q={{ query }}&page={{ threads.next_page_number }}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Next</a>
         {% endif %}
     </div>
     {% endif %}

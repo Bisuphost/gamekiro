@@ -1,7 +1,17 @@
-{% load static %}
+{% load static ui_tags %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        (function () {
+            var stored = null;
+            try {
+                stored = localStorage.getItem('theme');
+            } catch (e) {}
+            var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}GameKiro{% endblock %}</title>
@@ -18,7 +28,7 @@
     {% block structured_data %}{% endblock %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
     <script src="https://unpkg.com/htmx.org@2.0.10/dist/htmx.min.js"
             integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
@@ -97,9 +107,10 @@
 <body class="min-h-screen flex flex-col bg-bg-base text-text-primary font-sans antialiased">
     <div id="page-loading-bar"></div>
     <header class="sticky top-0 z-40 border-b border-border-subtle bg-bg-base/95 backdrop-blur">
-        <nav class="flex items-center gap-3 px-3 py-3 sm:gap-4 sm:px-6">
+        <nav class="flex items-center gap-2 px-2 py-3 sm:gap-4 sm:px-6">
             <a href="{% url 'core:home' %}" class="shrink-0">
-                <img src="{% static 'img/logo.png' %}" alt="GameKiro" class="h-5 w-auto sm:h-6">
+                <img src="{% static 'img/logo.png' %}" alt="GameKiro" class="site-logo site-logo-dark h-5 w-auto sm:h-6">
+                <img src="{% static 'img/logo-light.png' %}" alt="GameKiro" class="site-logo site-logo-light h-5 w-auto sm:h-6">
             </a>
 
             <form action="{% url 'forum:search' %}" method="get" class="hidden max-w-xl flex-1 sm:block">
@@ -109,25 +120,34 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                     </svg>
                     <input type="search" id="nav-search" name="q" placeholder="Search forums&hellip;" value="{{ request.GET.q|default:'' }}"
-                           class="w-full rounded-lg border border-border-subtle bg-surface py-2 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-cyan/60">
+                           class="w-full rounded-lg border border-border-input bg-surface py-2 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-cyan/60">
                 </div>
             </form>
 
             <button type="button" id="mobile-search-toggle" aria-label="Search" aria-expanded="false" aria-controls="mobile-search-bar"
-                    class="ml-auto rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end sm:hidden">
+                    class="ml-auto rounded-lg p-3 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end sm:hidden">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                 </svg>
             </button>
 
-            <div class="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+                <button type="button" id="theme-toggle" data-theme-toggle aria-label="Toggle color theme"
+                        class="theme-icon-wrap relative hidden min-h-11 min-w-11 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end sm:flex">
+                    <svg class="icon-sun h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                    </svg>
+                    <svg class="icon-moon h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                    </svg>
+                </button>
                 {% if user.is_authenticated %}
                     <a href="{% url 'marketplace:cart' %}" aria-label="Cart"
-                       class="relative rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end">
+                       class="relative hidden rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end sm:block">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 1.827-4.27 2.256-5.618a1.5 1.5 0 0 0-1.44-1.95H5.106M7.5 14.25 5.106 5.272M6 18.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
                         </svg>
-                        <span id="cart-count" class="absolute -top-1 -right-1"
+                        <span id="cart-count" class="absolute -top-1 -right-1" data-no-loading-indicator
                               hx-get="{% url 'marketplace:cart_count' %}" hx-trigger="load, every 30s" hx-swap="innerHTML">
                             {% include "marketplace/_cart_count.html" %}
                         </span>
@@ -136,19 +156,19 @@
                     <a href="{% url 'notifications:list' %}" aria-label="Notifications"
                        data-modal-trigger="notifications-modal"
                        hx-get="{% url 'notifications:list' %}" hx-target="#notifications-modal-content" hx-swap="innerHTML"
-                       class="relative rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end">
+                       class="relative hidden rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end sm:block">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
                         </svg>
-                        <span id="notification-unread-count" class="absolute -top-1 -right-1"
+                        <span id="notification-unread-count" class="absolute -top-1 -right-1" data-no-loading-indicator
                               hx-get="{% url 'notifications:unread-count' %}" hx-trigger="load, every 30s" hx-swap="innerHTML">
                             {% include "notifications/_unread_count.html" %}
                         </span>
                     </a>
 
                     <a href="{% url 'accounts:profile' user.username %}"
-                       class="flex items-center gap-2 rounded-lg py-1 pl-1 pr-2 transition hover:bg-surface-elevated">
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-elevated text-sm font-bold text-text-primary">
+                       class="flex items-center gap-2 rounded-lg p-1 transition hover:bg-surface-elevated sm:pr-2">
+                        <span class="{{ user.pk|avatar_gradient }} flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-text-primary">
                             {{ user.username|first|upper }}
                         </span>
                         <span class="hidden text-sm font-bold text-text-primary sm:block">{{ user.username }}</span>
@@ -162,14 +182,14 @@
                         </button>
                     </form>
                 {% else %}
-                    <a href="{% url 'login' %}" class="text-sm text-text-secondary hover:text-text-primary">Log in</a>
+                    <a href="{% url 'login' %}" class="hidden text-sm text-text-secondary hover:text-text-primary sm:block">Log in</a>
                     <a href="{% url 'accounts:signup' %}"
-                       class="rounded-lg bg-accent-start px-3 py-1.5 text-sm font-bold text-text-primary transition hover:brightness-110">
+                       class="rounded-lg bg-accent-start px-3 py-1.5 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
                         Sign up
                     </a>
                 {% endif %}
                 <button type="button" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
-                        class="relative rounded-lg p-2 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end lg:hidden">
+                        class="relative rounded-lg p-3 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end lg:hidden lg:p-2">
                     <svg class="icon-open h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
@@ -188,15 +208,15 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                         <input type="search" id="mobile-nav-search" name="q" placeholder="Search threads&hellip;" value="{{ request.GET.q|default:'' }}"
-                               class="w-full rounded-lg border border-border-subtle bg-surface py-2 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end">
+                               class="w-full rounded-lg border border-border-input bg-surface py-2 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end">
                     </div>
                 </form>
             </div>
         </div>
     </header>
 
-    <div id="mobile-menu-backdrop" class="mobile-drawer-backdrop fixed inset-x-0 bottom-0 top-[63px] z-30 bg-black/60 lg:hidden"></div>
-    <div id="mobile-menu" class="mobile-drawer fixed inset-y-0 top-[63px] left-0 z-40 w-72 max-w-[80vw] overflow-y-auto border-r border-border-subtle bg-bg-base lg:hidden" aria-hidden="true">
+    <div id="mobile-menu-backdrop" class="mobile-drawer-backdrop fixed inset-x-0 bottom-0 top-[63px] z-[45] bg-black/60 lg:hidden"></div>
+    <div id="mobile-menu" class="mobile-drawer fixed inset-y-0 top-[63px] left-0 z-50 w-72 max-w-[80vw] overflow-y-auto border-r border-border-subtle bg-bg-base lg:hidden" aria-hidden="true">
         <div class="px-3 py-3">
             <div class="flex flex-col gap-1">
                 {% include "components/sidebar_nav.html" with prefix="mobile" %}
@@ -205,12 +225,26 @@
                     {% csrf_token %}
                     <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-sm text-text-secondary hover:bg-surface hover:text-text-primary">Log out</button>
                 </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="mt-1 block rounded-lg px-3 py-2 text-sm text-text-secondary hover:bg-surface hover:text-text-primary sm:hidden">Log in</a>
                 {% endif %}
+                <button type="button" data-theme-toggle aria-label="Toggle color theme"
+                        class="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-text-secondary hover:bg-surface hover:text-text-primary sm:hidden">
+                    <span class="theme-icon-wrap relative flex h-4 w-4 shrink-0 items-center justify-center">
+                        <svg class="icon-sun h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                        </svg>
+                        <svg class="icon-moon h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                        </svg>
+                    </span>
+                    Toggle theme
+                </button>
             </div>
         </div>
     </div>
 
-    <div id="notifications-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-bg-base/80 backdrop-blur-sm p-4 pt-16 sm:pt-24">
+    <div id="notifications-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 backdrop-blur-sm p-4 pt-16 sm:pt-24">
         <div class="glass-panel-elevated w-full max-w-md rounded-2xl border border-border-subtle/60 p-4">
             <div class="mb-3 flex items-center justify-between">
                 <h2 class="text-lg font-bold text-text-primary">Notifications</h2>
@@ -231,14 +265,14 @@
         <aside class="sticky top-[63px] hidden h-[calc(100vh-63px)] w-56 shrink-0 flex-col self-start overflow-y-auto border-r border-border-subtle px-2.5 py-3 lg:flex">
             {% if user.is_authenticated %}
             <div class="mb-3 flex items-center gap-2.5 rounded-lg border border-border-subtle/60 bg-surface px-2.5 py-2">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-elevated text-sm font-bold text-text-primary">
+                <span class="{{ user.pk|avatar_gradient }} flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-text-primary">
                     {{ user.username|first|upper }}
                 </span>
                 <div class="min-w-0 flex-1">
                     <p class="truncate text-sm font-bold text-text-primary">{{ user.username }}</p>
                     <p class="text-xs text-text-secondary">{% if user.is_superuser %}Admin{% elif user.is_staff %}Staff{% else %}Member{% endif %}</p>
                 </div>
-                <div class="flex shrink-0 items-center gap-2 text-xs font-bold text-text-secondary"
+                <div class="flex shrink-0 items-center gap-2 text-xs font-bold text-text-secondary" data-no-loading-indicator
                      hx-get="{% url 'accounts:nav-stats' %}" hx-trigger="load, every 30s" hx-swap="innerHTML">
                     <span class="flex items-center gap-1">0</span>
                     <span class="flex items-center gap-1">0</span>
@@ -252,19 +286,62 @@
 
         <main class="min-w-0 flex-1 px-4 pb-24 pt-8 sm:px-6 lg:pb-8">
             <div class="mx-auto max-w-[1400px]">
-                {% if messages %}
-                    <ul class="mb-6 space-y-2">
-                        {% for message in messages %}
-                            <li class="glass-panel rounded-lg border border-border-subtle/60 px-4 py-2 text-sm text-text-primary">{{ message }}</li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
                 {% block content %}{% endblock %}
             </div>
         </main>
     </div>
 
     <script>
+        (function () {
+            var toggles = document.querySelectorAll('[data-theme-toggle]');
+            if (!toggles.length) return;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            var THEME_COLORS = { dark: '#1E2029', light: '#F6F6FA' };
+
+            function applyMetaColor(theme) {
+                if (meta) meta.setAttribute('content', THEME_COLORS[theme] || THEME_COLORS.dark);
+            }
+
+            function labelFor(theme) {
+                return theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+            }
+
+            function applyToggleLabels(theme) {
+                toggles.forEach(function (toggle) {
+                    toggle.setAttribute('aria-label', labelFor(theme));
+                });
+            }
+
+            applyMetaColor(document.documentElement.getAttribute('data-theme'));
+            applyToggleLabels(document.documentElement.getAttribute('data-theme'));
+
+            toggles.forEach(function (toggle) {
+                toggle.addEventListener('click', function () {
+                    var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                    document.documentElement.setAttribute('data-theme', next);
+                    try {
+                        localStorage.setItem('theme', next);
+                    } catch (e) {}
+                    applyMetaColor(next);
+                    applyToggleLabels(next);
+                });
+            });
+        })();
+
+        (function () {
+            document.querySelectorAll('[data-filter-toggle]').forEach(function (toggle) {
+                var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+                var chevron = toggle.querySelector('.icon-chevron');
+                if (!panel) return;
+                toggle.addEventListener('click', function () {
+                    var hiddenNow = panel.classList.toggle('hidden');
+                    var isOpen = !hiddenNow;
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    if (chevron) chevron.classList.toggle('rotate-180', isOpen);
+                });
+            });
+        })();
+
         document.addEventListener('DOMContentLoaded', function () {
             const cookie = document.cookie.split('; ').find((row) => row.startsWith('csrftoken='));
             if (!cookie) return;
@@ -419,21 +496,181 @@
                 done();
             });
         })();
+
+        document.body.addEventListener('htmx:beforeRequest', function (event) {
+            var form = event.target.closest && event.target.closest('[data-like-form]');
+            if (!form) return;
+            var button = form.querySelector('[data-like-button]');
+            if (!button) return;
+            var labelEl = button.querySelector('.like-label');
+            var countEl = button.querySelector('.like-count');
+            var nowLiked = button.dataset.liked !== 'true';
+
+            button._prevState = {
+                liked: button.dataset.liked,
+                label: labelEl.textContent,
+                count: countEl.textContent,
+                className: button.className,
+            };
+
+            button.disabled = true;
+            button.dataset.liked = String(nowLiked);
+            button.classList.toggle('bg-accent-start', nowLiked);
+            button.classList.toggle('hover:bg-accent-hover', nowLiked);
+            button.classList.toggle('text-on-accent', nowLiked);
+            button.classList.toggle('border', !nowLiked);
+            button.classList.toggle('border-border-subtle', !nowLiked);
+            button.classList.toggle('text-text-secondary', !nowLiked);
+            button.classList.toggle('hover:border-accent-end/40', !nowLiked);
+            button.classList.toggle('hover:text-text-primary', !nowLiked);
+            labelEl.textContent = nowLiked ? button.dataset.activeLabel : button.dataset.label;
+            countEl.textContent = String(Number(countEl.textContent) + (nowLiked ? 1 : -1));
+        });
+
+        document.body.addEventListener('htmx:afterRequest', function (event) {
+            var form = event.target.closest && event.target.closest('[data-like-form]');
+            if (!form || event.detail.successful) return;
+            var button = form.querySelector('[data-like-button]');
+            if (!button || !button._prevState) return;
+            button.disabled = false;
+            button.dataset.liked = button._prevState.liked;
+            button.className = button._prevState.className;
+            button.querySelector('.like-label').textContent = button._prevState.label;
+            button.querySelector('.like-count').textContent = button._prevState.count;
+        });
     </script>
 
     <footer class="border-t border-border-subtle bg-bg-base pb-16 lg:pb-0">
         <div class="flex flex-col gap-3 px-4 py-6 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>&copy; {% now "Y" %} Cosmic Store LLC. GameKiro is a trademark of Cosmic Store LLC.</p>
-            <nav class="flex flex-wrap gap-x-4 gap-y-1" aria-label="Legal">
-                <a href="{% url 'core:privacy' %}" class="hover:text-text-primary">Privacy Policy</a>
-                <a href="{% url 'core:terms' %}" class="hover:text-text-primary">Terms of Service</a>
-                <a href="{% url 'core:cookies' %}" class="hover:text-text-primary">Cookie Policy</a>
-                <a href="mailto:contact@gamekiro.com" class="hover:text-text-primary">Contact</a>
+            <nav class="flex flex-wrap gap-x-4" aria-label="Legal">
+                <a href="{% url 'core:privacy' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Privacy Policy</a>
+                <a href="{% url 'core:terms' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Terms of Service</a>
+                <a href="{% url 'core:cookies' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Cookie Policy</a>
+                <a href="mailto:contact@gamekiro.com" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Contact</a>
             </nav>
         </div>
     </footer>
 
     {% include "components/bottom_nav.html" %}
+
+    {% if not user.is_authenticated and request.resolver_match.view_name != "login" and request.resolver_match.view_name != "accounts:signup" and request.resolver_match.view_name != "marketplace:cart" and request.resolver_match.view_name != "marketplace:checkout" %}
+    <div id="join-bar" hidden
+         class="fixed inset-x-0 z-20 flex items-center justify-between gap-3 border-t border-border-subtle bg-bg-base px-4 py-2 shadow-lg lg:hidden"
+         style="bottom: calc(67px + env(safe-area-inset-bottom))">
+        <p class="truncate text-sm text-text-primary">Join GameKiro &mdash; it&rsquo;s free.</p>
+        <div class="flex shrink-0 items-center gap-1">
+            <a href="{% url 'accounts:signup' %}" class="rounded-lg bg-accent-start px-3 py-1.5 text-xs font-bold text-on-accent transition hover:bg-accent-hover">Sign up</a>
+            <button type="button" id="join-bar-dismiss" aria-label="Dismiss"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var bar = document.getElementById('join-bar');
+            if (!bar) return;
+            var STORAGE_KEY = 'joinBarDismissedUntil';
+            var dismissedUntil = Number(localStorage.getItem(STORAGE_KEY));
+            if (dismissedUntil && Date.now() < dismissedUntil) return;
+
+            function anotherStickyBarVisible() {
+                return Array.from(document.querySelectorAll('[data-sticky-bar]')).some(function (el) {
+                    return getComputedStyle(el).position === 'fixed';
+                });
+            }
+
+            function onScroll() {
+                var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (maxScroll <= 0 || window.scrollY / maxScroll < 0.5) return;
+                window.removeEventListener('scroll', onScroll);
+                if (anotherStickyBarVisible()) return;
+                bar.hidden = false;
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            document.getElementById('join-bar-dismiss').addEventListener('click', function () {
+                bar.hidden = true;
+                localStorage.setItem(STORAGE_KEY, String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+            });
+        })();
+    </script>
+    {% endif %}
+
+    {% if messages %}
+    <div id="toast-stack" class="toast-stack fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4 lg:inset-x-auto lg:right-4 lg:items-end" aria-live="polite">
+        {% for message in messages %}
+        <div class="toast glass-panel flex w-full max-w-sm items-start gap-2 rounded-lg border border-border-subtle/60 px-4 py-3 text-sm shadow-lg lg:w-auto {% if message.tags == 'success' %}text-success{% elif message.tags == 'error' %}text-danger{% elif message.tags == 'warning' %}text-warning{% else %}text-text-primary{% endif %}">
+            <span class="flex-1">{{ message }}</span>
+            <button type="button" data-toast-close aria-label="Dismiss" class="shrink-0 text-text-secondary hover:text-text-primary">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    <script>
+        (function () {
+            var stack = document.getElementById('toast-stack');
+            if (!stack) return;
+
+            function updateOffset() {
+                if (window.innerWidth >= 1024) {
+                    stack.style.bottom = '';
+                    return;
+                }
+                var extra = 0;
+                document.querySelectorAll('[data-sticky-bar], #join-bar').forEach(function (el) {
+                    if (el.hidden || getComputedStyle(el).position !== 'fixed') return;
+                    extra = Math.max(extra, el.getBoundingClientRect().height);
+                });
+                stack.style.bottom = 'calc(' + (67 + extra) + 'px + env(safe-area-inset-bottom))';
+            }
+            updateOffset();
+            window.addEventListener('resize', updateOffset);
+            window.addEventListener('scroll', updateOffset, { passive: true });
+
+            function dismiss(toast) {
+                toast.classList.add('is-leaving');
+                setTimeout(function () {
+                    toast.remove();
+                    if (!stack.querySelector('.toast')) stack.remove();
+                }, 200);
+            }
+
+            stack.querySelectorAll('.toast').forEach(function (toast) {
+                var timer = setTimeout(function () { dismiss(toast); }, 4000);
+                var closeBtn = toast.querySelector('[data-toast-close]');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function () {
+                        clearTimeout(timer);
+                        dismiss(toast);
+                    });
+                }
+            });
+        })();
+    </script>
+    {% endif %}
+
+    <script>
+        (function () {
+            document.addEventListener('submit', function (event) {
+                var form = event.target;
+                if (form.hasAttribute('hx-post') || form.hasAttribute('hx-get') || form.hasAttribute('hx-put') || form.hasAttribute('hx-patch') || form.hasAttribute('hx-delete')) return;
+                var submitter = event.submitter;
+                if (submitter) {
+                    submitter.classList.add('is-loading');
+                } else {
+                    form.classList.add('is-loading');
+                }
+            });
+        })();
+    </script>
+
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>

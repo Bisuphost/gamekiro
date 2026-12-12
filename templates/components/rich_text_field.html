@@ -1,14 +1,14 @@
 {% load widget_tweaks %}
 <div>
     <label class="mb-1 block text-sm font-medium text-text-secondary" for="{{ field.id_for_label }}">{{ field.label }}</label>
-    <div class="quill-dark rounded-lg border border-border-subtle bg-surface">
+    <div class="quill-dark rounded-lg border border-border-input bg-surface">
         <div id="{{ field.id_for_label }}_editor" data-quill-target="{{ field.id_for_label }}" data-quill-placeholder="{{ placeholder|default:'' }}"></div>
     </div>
     {{ field|add_class:"hidden" }}
     {% for error in field.errors %}
-    <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+    <p class="mt-1 text-sm text-danger">{{ error }}</p>
     {% endfor %}
-    <p class="quill-image-error mt-1 hidden text-sm text-red-400"></p>
+    <p class="quill-image-error mt-1 hidden text-sm text-danger"></p>
 </div>
 
 <style>
@@ -80,6 +80,16 @@
         background-color: var(--color-border-subtle);
         color: transparent;
         border-radius: 0.2em;
+    }
+    @media (max-width: 639.98px) {
+        .quill-dark .ql-toolbar.ql-snow button {
+            width: 36px;
+            height: 36px;
+        }
+        .quill-dark .ql-toolbar.ql-snow .ql-picker-label {
+            padding-top: 6px;
+            padding-bottom: 6px;
+        }
     }
 </style>
 

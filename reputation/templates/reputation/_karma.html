@@ -1,4 +1,9 @@
-<span class="inline-flex items-center gap-1 rounded-full bg-accent-start/20 text-accent-end text-xs font-medium px-2.5 py-1">
+<span class="inline-flex items-center gap-2 rounded-full bg-accent-start/20 text-accent-end text-xs font-medium px-2.5 py-1">
     <span>Karma</span>
     <span class="tabular-nums">{{ score }}</span>
+    {% if trend_svg_points %}
+    <svg width="40" height="14" viewBox="0 0 {{ sparkline_width }} {{ sparkline_height }}" class="text-accent-cyan" fill="none" aria-hidden="true">
+        <polyline points="{{ trend_svg_points }}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    {% endif %}
 </span>

@@ -5,7 +5,7 @@
 {% block content %}
 <div class="max-w-2xl mx-auto">
     <div class="text-sm text-text-secondary mb-4">
-        <a href="{% url 'accounts:profile-detail' profile_user.username %}" class="hover:text-text-primary hover:underline">{{ profile_user.username }}</a>
+        <a href="{% url 'accounts:profile-detail' profile_user.username %}" class="inline-flex min-h-11 items-center hover:text-text-primary hover:underline sm:min-h-0">{{ profile_user.username }}</a>
         <span class="mx-1">/</span>
         {{ list_type }}
     </div>

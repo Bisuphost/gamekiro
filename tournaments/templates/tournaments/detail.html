@@ -12,7 +12,7 @@
 
 {% block content %}
 <div class="mb-4 text-sm text-text-secondary">
-    <a href="{% url 'tournaments:tournament_list' %}" class="hover:text-text-primary">Tournaments</a>
+    <a href="{% url 'tournaments:tournament_list' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Tournaments</a>
     <span class="mx-1">/</span>
     {{ tournament.title }}
 </div>
@@ -21,9 +21,9 @@
     <div>
         <div class="mb-1 flex flex-wrap items-center gap-2">
             {% if tournament.is_cancelled %}
-            <span class="inline-flex items-center rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-400">Cancelled</span>
+            <span class="inline-flex items-center rounded-full bg-danger/15 px-2 py-0.5 text-xs font-medium text-danger">Cancelled</span>
             {% elif tournament.is_live %}
-            <span class="inline-flex items-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-400">Live now</span>
+            <span class="inline-flex items-center rounded-full bg-success/15 px-2 py-0.5 text-xs font-medium text-success">Live now</span>
             {% elif tournament.is_past %}
             <span class="inline-flex items-center rounded-full bg-surface-elevated px-2 py-0.5 text-xs font-medium text-text-secondary">Finished</span>
             {% elif tournament.is_full %}
@@ -43,7 +43,7 @@
         {% if not tournament.is_cancelled and not tournament.is_past %}
         <form method="post" action="{% url 'tournaments:tournament_cancel' tournament.slug %}">
             {% csrf_token %}
-            <button type="submit" class="text-red-400 underline underline-offset-2 hover:text-red-300">Cancel</button>
+            <button type="submit" class="text-danger underline underline-offset-2 transition hover:opacity-80">Cancel</button>
         </form>
         {% endif %}
     </div>
@@ -52,19 +52,19 @@
 
 <div class="my-6 grid gap-4 sm:grid-cols-2">
     <div class="glass-panel rounded-xl border border-border-subtle/60 p-4">
-        <p class="mb-1 text-xs uppercase tracking-wide text-text-secondary/70">Starts</p>
+        <p class="mb-1 text-xs uppercase tracking-wide text-text-secondary/85">Starts</p>
         <p class="font-medium text-text-primary">{{ tournament.starts_at|date:"M j, Y, g:i A" }}</p>
     </div>
     <div class="glass-panel rounded-xl border border-border-subtle/60 p-4">
-        <p class="mb-1 text-xs uppercase tracking-wide text-text-secondary/70">Ends</p>
+        <p class="mb-1 text-xs uppercase tracking-wide text-text-secondary/85">Ends</p>
         <p class="font-medium text-text-primary">{{ tournament.ends_at|date:"M j, Y, g:i A" }}</p>
     </div>
     <div class="glass-panel rounded-xl border border-border-subtle/60 p-4">
-        <p class="mb-1 text-xs uppercase tracking-wide text-text-secondary/70">Players</p>
+        <p class="mb-1 text-xs uppercase tracking-wide text-text-secondary/85">Players</p>
         <p class="font-medium text-text-primary">{{ tournament.participant_count }} / {{ tournament.max_players }}</p>
     </div>
     <div class="glass-panel rounded-xl border border-border-subtle/60 p-4">
-        <p class="mb-1 text-xs uppercase tracking-wide text-text-secondary/70">Spots left</p>
+        <p class="mb-1 text-xs uppercase tracking-wide text-text-secondary/85">Spots left</p>
         <p class="font-medium text-text-primary">{{ tournament.spots_left }}</p>
     </div>
 </div>
@@ -104,7 +104,7 @@
 <div class="flex items-center gap-3">
     {% if not user.is_authenticated %}
     <a href="{% url 'login' %}?next={{ request.path }}"
-       class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">
+       class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
         Log in to join
     </a>
     {% elif is_participant %}
@@ -117,7 +117,7 @@
     {% elif tournament.is_joinable %}
     <form method="post" action="{% url 'tournaments:tournament_join' tournament.slug %}">
         {% csrf_token %}
-        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">
+        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
             Join tournament
         </button>
     </form>

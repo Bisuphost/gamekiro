@@ -16,7 +16,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                 </svg>
                 <input type="search" id="news-search" name="q" value="{{ query }}" placeholder="Search news&hellip;"
-                       class="w-56 rounded-lg border border-border-subtle bg-surface py-2 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end">
+                       class="w-56 rounded-lg border border-border-input bg-surface py-2 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end">
             </div>
         </form>
     </div>
@@ -55,11 +55,11 @@
     {% if articles.has_other_pages %}
     <div class="flex items-center gap-4 text-sm text-text-secondary">
         {% if articles.has_previous %}
-        <a href="?{% if query %}q={{ query }}&{% endif %}page={{ articles.previous_page_number }}" class="hover:text-text-primary">Previous</a>
+        <a href="?{% if query %}q={{ query }}&{% endif %}page={{ articles.previous_page_number }}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Previous</a>
         {% endif %}
         <span>Page {{ articles.number }} of {{ articles.paginator.num_pages }}</span>
         {% if articles.has_next %}
-        <a href="?{% if query %}q={{ query }}&{% endif %}page={{ articles.next_page_number }}" class="hover:text-text-primary">Next</a>
+        <a href="?{% if query %}q={{ query }}&{% endif %}page={{ articles.next_page_number }}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Next</a>
         {% endif %}
     </div>
     {% endif %}

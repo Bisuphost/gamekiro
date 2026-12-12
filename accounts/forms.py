@@ -19,6 +19,10 @@ class SignupForm(UserCreationForm):
         model = User
         fields = ["username", "email", "password1", "password2"]
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password1"].help_text = "At least 8 characters"
+
 
 class GoogleSignupConfirmForm(forms.Form):
     agree_to_terms = forms.BooleanField(

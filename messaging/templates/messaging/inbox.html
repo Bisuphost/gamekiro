@@ -6,7 +6,7 @@
 <div class="mx-auto max-w-3xl">
     <div class="mb-6 flex items-center justify-between">
         <h1 class="text-2xl font-bold text-text-primary">Messages</h1>
-        <a href="{% url 'messaging:user-list' %}" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">New message</a>
+        <a href="{% url 'messaging:user-list' %}" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">New message</a>
     </div>
     {% if conversations %}
         <div class="glass-panel divide-y divide-border-subtle overflow-hidden rounded-xl border border-border-subtle/60">

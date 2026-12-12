@@ -13,16 +13,14 @@
 {% endblock %}
 
 {% block content %}
-<article class="mx-auto max-w-4xl space-y-8">
-    {% if game.cover_image %}<img src="{{ game.cover_image.url }}" alt="{{ game.title }} cover" class="max-h-96 w-full rounded-xl object-cover">{% endif %}
-    <div>
+<article class="mx-auto flex max-w-4xl flex-col gap-8">
+    {% if game.cover_image %}<img src="{{ game.cover_image.url }}" alt="{{ game.title }} cover" class="order-1 max-h-48 w-full rounded-xl object-cover sm:order-1 sm:max-h-96">{% endif %}
+    <div class="order-2 sm:order-2">
         <h1 class="text-3xl font-bold text-text-primary">{{ game.title }}</h1>
         <div class="mt-3 flex flex-wrap gap-2 text-sm text-text-secondary">{% for platform in game.platforms.all %}<span>{{ platform.name }}</span>{% endfor %}</div>
     </div>
-    {% if game.description %}<div class="whitespace-pre-line text-text-primary">{{ game.description }}</div>{% endif %}
-    <div class="flex flex-wrap gap-3 text-sm text-text-secondary">{% for tag in game.tags.all %}<a href="{% url 'games:list' %}?tag={{ tag.slug }}" class="hover:text-text-primary hover:underline">#{{ tag.name }}</a>{% endfor %}</div>
 
-    <section class="glass-panel rounded-xl border border-border-subtle/60 p-5">
+    <section class="order-3 glass-panel rounded-xl border border-border-subtle/60 p-5 sm:order-5">
         <div class="flex items-center justify-between gap-3">
             <div>
                 <div class="text-sm font-medium text-text-secondary">Community rating</div>
@@ -43,20 +41,45 @@
                 <div>{{ review_count }} review{{ review_count|pluralize }}</div>
             </div>
         </div>
+        {% if user.is_authenticated %}
+        <a href="#review-form" class="mt-4 flex h-11 w-full items-center justify-center rounded-lg bg-accent-start text-sm font-bold text-on-accent transition hover:bg-accent-hover sm:hidden">
+            {% if user_review %}Edit Review{% else %}Write a Review{% endif %}
+        </a>
+        {% endif %}
     </section>
 
-    <section class="space-y-4">
+    {% if game.description %}
+    <div class="order-4 sm:order-3">
+        <div id="game-description" class="line-clamp-4 whitespace-pre-line text-text-primary sm:line-clamp-none">{{ game.description }}</div>
+        <button type="button" id="description-toggle" class="mt-2 hidden text-sm font-bold text-accent-end hover:underline sm:hidden">Read more</button>
+    </div>
+    <script>
+        (function () {
+            var desc = document.getElementById('game-description');
+            var toggle = document.getElementById('description-toggle');
+            if (!desc || !toggle || desc.scrollHeight <= desc.clientHeight + 1) return;
+            toggle.classList.remove('hidden');
+            toggle.addEventListener('click', function () {
+                var expanded = desc.classList.toggle('line-clamp-none');
+                toggle.textContent = expanded ? 'Read less' : 'Read more';
+            });
+        })();
+    </script>
+    {% endif %}
+    <div class="order-5 flex flex-wrap gap-3 text-sm text-text-secondary sm:order-4">{% for tag in game.tags.all %}<a href="{% url 'games:list' %}?tag={{ tag.slug }}" class="hover:text-text-primary hover:underline">#{{ tag.name }}</a>{% endfor %}</div>
+
+    <section class="order-6 space-y-4 sm:order-6">
         <div class="flex items-center justify-between">
             <h2 class="text-2xl font-bold text-text-primary">Reviews</h2>
             {% if user.is_authenticated %}
-                <a href="#review-form" class="inline-flex rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">
+                <a href="#review-form" class="inline-flex rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
                     {% if user_review %}Edit Review{% else %}Write Review{% endif %}
                 </a>
             {% endif %}
         </div>
 
         {% if user.is_authenticated %}
-        <div id="review-form" class="glass-panel rounded-xl border border-border-subtle/60 p-4">
+        <div id="review-form" class="glass-panel scroll-mt-20 rounded-xl border border-border-subtle/60 p-4">
             <h3 class="mb-3 text-lg font-bold text-text-primary">{% if user_review %}Update your review{% else %}Leave a review{% endif %}</h3>
             <form method="post" class="space-y-4">
                 {% csrf_token %}
@@ -64,16 +87,16 @@
                     {{ review_form.non_field_errors }}
                     <div>
                         <label for="{{ review_form.rating.id_for_label }}" class="block text-sm font-medium text-text-secondary">{{ review_form.rating.label }}</label>
-                        {{ review_form.rating|add_class:"rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
-                        {% if review_form.rating.errors %}<div class="text-sm text-red-400">{{ review_form.rating.errors }}</div>{% endif %}
+                        {{ review_form.rating|add_class:"rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
+                        {% if review_form.rating.errors %}<div class="text-sm text-danger">{{ review_form.rating.errors }}</div>{% endif %}
                     </div>
                     <div>
                         <label for="{{ review_form.body.id_for_label }}" class="block text-sm font-medium text-text-secondary">{{ review_form.body.label }}</label>
-                        {{ review_form.body|add_class:"w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
-                        {% if review_form.body.errors %}<div class="text-sm text-red-400">{{ review_form.body.errors }}</div>{% endif %}
+                        {{ review_form.body|add_class:"w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
+                        {% if review_form.body.errors %}<div class="text-sm text-danger">{{ review_form.body.errors }}</div>{% endif %}
                     </div>
                 </div>
-                <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">{% if user_review %}Save Review{% else %}Submit Review{% endif %}</button>
+                <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">{% if user_review %}Save Review{% else %}Submit Review{% endif %}</button>
             </form>
         </div>
         {% endif %}
@@ -108,7 +131,7 @@
                     <form method="post" action="{% url 'moderation:report' 'games' 'review' review.pk %}" class="mt-3 flex items-center gap-1">
                         {% csrf_token %}
                         <input type="hidden" name="next" value="{{ request.path }}">
-                        <select name="reason" class="rounded border border-border-subtle bg-surface py-0.5 text-xs text-text-secondary">
+                        <select name="reason" class="rounded border border-border-input bg-surface py-0.5 text-xs text-text-secondary">
                             {% for value, label in report_reasons %}
                             <option value="{{ value }}">{{ label }}</option>
                             {% endfor %}

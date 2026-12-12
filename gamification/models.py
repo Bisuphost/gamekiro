@@ -1,5 +1,8 @@
+from datetime import timedelta
+
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 
 class Badge(models.Model):
@@ -7,6 +10,12 @@ class Badge(models.Model):
         KARMA_50 = "karma_50"
         POSTS_10 = "posts_10"
         FIRST_THREAD = "first_thread"
+
+    RARITY_BY_CRITERIA = {
+        CriteriaKey.FIRST_THREAD: "common",
+        CriteriaKey.POSTS_10: "uncommon",
+        CriteriaKey.KARMA_50: "rare",
+    }
 
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
@@ -19,6 +28,10 @@ class Badge(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def rarity(self):
+        return self.RARITY_BY_CRITERIA.get(self.criteria_key, "common")
 
 
 class UserBadge(models.Model):
@@ -36,3 +49,7 @@ class UserBadge(models.Model):
 
     def __str__(self):
         return f"{self.user}: {self.badge.name}"
+
+    @property
+    def is_recent(self):
+        return timezone.now() - self.awarded_at < timedelta(hours=24)

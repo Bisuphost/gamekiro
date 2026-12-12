@@ -6,7 +6,7 @@
 <div class="mb-6 flex items-start justify-between gap-4">
     <h1 class="text-2xl font-bold text-text-primary">Your tournaments</h1>
     <a href="{% url 'tournaments:tournament_create' %}"
-       class="shrink-0 rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">
+       class="shrink-0 rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
         List a tournament
     </a>
 </div>
@@ -18,9 +18,9 @@
         <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
                 {% if tournament.is_cancelled %}
-                <span class="inline-flex items-center rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-400">Cancelled</span>
+                <span class="inline-flex items-center rounded-full bg-danger/15 px-2 py-0.5 text-xs font-medium text-danger">Cancelled</span>
                 {% elif tournament.is_live %}
-                <span class="inline-flex items-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-medium text-emerald-400">Live now</span>
+                <span class="inline-flex items-center rounded-full bg-success/15 px-2 py-0.5 text-xs font-medium text-success">Live now</span>
                 {% elif tournament.is_past %}
                 <span class="inline-flex items-center rounded-full bg-surface-elevated px-2 py-0.5 text-xs font-medium text-text-secondary">Finished</span>
                 {% endif %}

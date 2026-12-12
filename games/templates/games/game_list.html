@@ -9,26 +9,43 @@
         <p class="mt-2 text-text-secondary">Explore games by platform and tag.</p>
     </div>
 
-    <form method="get" class="glass-panel grid gap-4 rounded-xl border border-border-subtle/60 p-4 sm:grid-cols-3 sm:items-end">
-        <label class="text-sm font-medium text-text-secondary">Platform
-            <select name="platform" class="mt-1 block w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 font-normal text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-end">
-                <option value="">All platforms</option>
-                {% for platform in platforms %}
-                <option value="{{ platform.slug }}"{% if selected_platform == platform.slug %} selected{% endif %}>{{ platform.name }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        <label class="text-sm font-medium text-text-secondary">Tag
-            <input name="tag" value="{{ selected_tag }}" placeholder="e.g. action" class="mt-1 block w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 font-normal text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end">
-        </label>
-        <button type="submit"
-                class="glass-accent flex items-center justify-center gap-2 rounded-lg border border-accent-end/30 px-4 py-2 font-bold text-text-primary shadow-lg shadow-accent-start/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-accent-start/40">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+    <div class="glass-panel rounded-xl border border-border-subtle/60 p-4">
+        <button type="button" data-filter-toggle aria-controls="games-filter-fields" aria-expanded="false"
+                class="flex w-full items-center justify-between gap-2 text-sm font-medium text-text-secondary sm:hidden">
+            <span class="flex items-center gap-2">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+                </svg>
+                Filter
+                {% if active_filter_count %}
+                <span class="rounded-full bg-accent-start px-2 py-0.5 text-xs font-bold text-on-accent">{{ active_filter_count }}</span>
+                {% endif %}
+            </span>
+            <svg class="icon-chevron h-4 w-4 text-text-secondary transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
             </svg>
-            Filter games
         </button>
-    </form>
+        <form method="get" id="games-filter-fields" class="hidden space-y-4 gap-4 sm:grid sm:grid-cols-3 sm:items-end sm:space-y-0 mt-4 sm:mt-0">
+            <label class="block text-sm font-medium text-text-secondary">Platform
+                <select name="platform" class="mt-1 block w-full rounded-lg border border-border-input bg-surface px-3 py-2 font-normal text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-end">
+                    <option value="">All platforms</option>
+                    {% for platform in platforms %}
+                    <option value="{{ platform.slug }}"{% if selected_platform == platform.slug %} selected{% endif %}>{{ platform.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="block text-sm font-medium text-text-secondary">Tag
+                <input name="tag" value="{{ selected_tag }}" placeholder="e.g. action" class="mt-1 block w-full rounded-lg border border-border-input bg-surface px-3 py-2 font-normal text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end">
+            </label>
+            <button type="submit"
+                    class="glass-accent flex items-center justify-center gap-2 rounded-lg border border-accent-end/30 px-4 py-2 font-bold text-on-accent shadow-lg shadow-accent-start/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-accent-start/40">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+                </svg>
+                Filter games
+            </button>
+        </form>
+    </div>
 
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {% for game in games %}

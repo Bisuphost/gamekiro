@@ -25,7 +25,7 @@
     <form method="post" action="{% url 'marketplace:order_pay' order.reference %}" class="glass-panel space-y-3 rounded-xl border border-border-subtle/60 p-4">
         {% csrf_token %}
         {% include "marketplace/_payment_method_picker.html" %}
-        <button type="submit" {% if not payment_providers %}disabled{% endif %} class="w-full rounded-lg bg-accent-start px-4 py-3 text-sm font-bold text-text-primary transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+        <button type="submit" {% if not payment_providers %}disabled{% endif %} class="w-full rounded-lg bg-accent-start px-4 py-3 text-sm font-bold text-on-accent transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50">
             Pay now &middot; {{ order.total_minor|money:order.currency }}
         </button>
         {% if order.reservation_expires_at %}<p class="text-xs text-text-secondary">Your items are reserved until {{ order.reservation_expires_at|date:"P" }}.</p>{% endif %}

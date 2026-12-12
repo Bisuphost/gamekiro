@@ -12,7 +12,7 @@
     </p>
     <form method="post" action="{% url 'marketplace:verify_email_resend' %}">
         {% csrf_token %}
-        <button type="submit" class="inline-flex rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">
+        <button type="submit" class="inline-flex rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
             Resend verification email
         </button>
     </form>

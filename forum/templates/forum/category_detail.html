@@ -4,21 +4,21 @@
 
 {% block content %}
 <div class="mb-4 text-sm text-text-secondary">
-    <a href="{% url 'forum:category_list' %}" class="hover:text-text-primary">Forum</a>
+    <a href="{% url 'forum:category_list' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Forum</a>
     <span class="mx-1">/</span>
     {{ category.name }}
 </div>
 
-<div class="mb-2 flex items-start justify-between gap-4">
-    <h1 class="text-2xl font-bold text-text-primary">{{ category.name }}</h1>
+<div class="mb-2 flex items-start justify-between gap-4{% if not user.is_authenticated %} flex-col sm:flex-row{% endif %}">
+    <h1 class="font-display text-2xl font-bold tracking-tight text-text-primary">{{ category.name }}</h1>
     {% if user.is_authenticated %}
     <a href="{% url 'forum:thread_create' category.slug %}"
-       class="shrink-0 rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">
+       class="shrink-0 rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
         New thread
     </a>
     {% else %}
-    <a href="{% url 'login' %}?next={% url 'forum:thread_create' category.slug %}"
-       class="shrink-0 text-sm text-text-secondary underline underline-offset-2 hover:text-text-primary">
+    <a href="{% url 'login' %}?next={{ request.path }}"
+       class="flex h-11 w-full items-center justify-center rounded-lg bg-accent-start px-4 text-sm font-bold text-on-accent transition hover:bg-accent-hover sm:inline-flex sm:h-auto sm:w-auto sm:shrink-0 sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:font-normal sm:text-text-secondary sm:underline sm:underline-offset-2 sm:hover:text-text-primary">
         Log in to post
     </a>
     {% endif %}
@@ -31,14 +31,14 @@
 
 <form method="get" class="mb-4 flex flex-wrap items-center gap-3">
     <input type="text" name="q" value="{{ query }}" placeholder="Search threads&hellip;"
-           class="w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end sm:w-64">
+           class="w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end sm:w-64">
     {% if status_filter %}<input type="hidden" name="filter" value="{{ status_filter }}">{% endif %}
     <div class="flex items-center gap-1 text-sm">
-        <a href="?q={{ query|urlencode }}" class="rounded-full px-3 py-1 {% if not status_filter %}bg-accent-start text-text-primary{% else %}text-text-secondary hover:bg-surface{% endif %}">All</a>
-        <a href="?q={{ query|urlencode }}&filter=pinned" class="rounded-full px-3 py-1 {% if status_filter == "pinned" %}bg-accent-start text-text-primary{% else %}text-text-secondary hover:bg-surface{% endif %}">Pinned</a>
-        <a href="?q={{ query|urlencode }}&filter=locked" class="rounded-full px-3 py-1 {% if status_filter == "locked" %}bg-accent-start text-text-primary{% else %}text-text-secondary hover:bg-surface{% endif %}">Locked</a>
+        <a href="?q={{ query|urlencode }}" class="inline-flex min-h-11 items-center rounded-full px-3 py-1 sm:min-h-0 {% if not status_filter %}bg-accent-start text-on-accent{% else %}text-text-secondary hover:bg-surface{% endif %}">All</a>
+        <a href="?q={{ query|urlencode }}&filter=pinned" class="inline-flex min-h-11 items-center rounded-full px-3 py-1 sm:min-h-0 {% if status_filter == "pinned" %}bg-accent-start text-on-accent{% else %}text-text-secondary hover:bg-surface{% endif %}">Pinned</a>
+        <a href="?q={{ query|urlencode }}&filter=locked" class="inline-flex min-h-11 items-center rounded-full px-3 py-1 sm:min-h-0 {% if status_filter == "locked" %}bg-accent-start text-on-accent{% else %}text-text-secondary hover:bg-surface{% endif %}">Locked</a>
     </div>
-    <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">Search</button>
+    <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">Search</button>
 </form>
 
 <div class="glass-panel divide-y divide-border-subtle overflow-hidden rounded-xl border border-border-subtle/60">
@@ -69,7 +69,7 @@
 {% if threads.paginator.num_pages > 1 %}
 <nav class="mt-6 flex items-center justify-between text-sm">
     {% if threads.has_previous %}
-    <a href="?page={{ threads.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if status_filter %}&filter={{ status_filter|urlencode }}{% endif %}" class="text-text-secondary underline underline-offset-2 hover:text-text-primary">&larr; Previous</a>
+    <a href="?page={{ threads.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if status_filter %}&filter={{ status_filter|urlencode }}{% endif %}" class="inline-flex min-h-11 items-center text-text-secondary underline underline-offset-2 hover:text-text-primary sm:min-h-0">&larr; Previous</a>
     {% else %}
     <span class="text-text-secondary/40">&larr; Previous</span>
     {% endif %}
@@ -77,7 +77,7 @@
     <span class="text-text-secondary">Page {{ threads.number }} of {{ threads.paginator.num_pages }}</span>
 
     {% if threads.has_next %}
-    <a href="?page={{ threads.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if status_filter %}&filter={{ status_filter|urlencode }}{% endif %}" class="text-text-secondary underline underline-offset-2 hover:text-text-primary">Next &rarr;</a>
+    <a href="?page={{ threads.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if status_filter %}&filter={{ status_filter|urlencode }}{% endif %}" class="inline-flex min-h-11 items-center text-text-secondary underline underline-offset-2 hover:text-text-primary sm:min-h-0">Next &rarr;</a>
     {% else %}
     <span class="text-text-secondary/40">Next &rarr;</span>
     {% endif %}

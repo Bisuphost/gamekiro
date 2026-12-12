@@ -14,7 +14,7 @@
 
 {% block content %}
 <div class="mb-4 text-sm text-text-secondary">
-    <a href="{% url 'forum:category_list' %}" class="hover:text-text-primary">Forum</a>
+    <a href="{% url 'forum:category_list' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Forum</a>
     <span class="mx-1">/</span>
     New thread
 </div>
@@ -28,14 +28,14 @@
     {% if field.name != "body" %}
     <div>
         <label class="mb-1 block text-sm font-medium text-text-secondary" for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field|add_class:"w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
+        {{ field|add_class:"w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
         {% for error in field.errors %}
-        <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+        <p class="mt-1 text-sm text-danger">{{ error }}</p>
         {% endfor %}
     </div>
     {% endif %}
     {% endfor %}
     {% include "components/rich_text_field.html" with field=form.body placeholder="Write your post..." %}
-    <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">Post thread</button>
+    <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">Post thread</button>
 </form>
 {% endblock %}

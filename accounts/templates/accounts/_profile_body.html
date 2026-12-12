@@ -32,7 +32,7 @@
                     {% csrf_token %}
                     <button type="submit"
                             class="rounded-lg py-1.5 px-4 text-sm font-bold transition
-                                   {% if is_following %}border border-border-subtle text-text-secondary hover:bg-surface hover:text-text-primary{% else %}bg-accent-start text-text-primary hover:brightness-110{% endif %}">
+                                   {% if is_following %}border border-border-subtle text-text-secondary hover:bg-surface hover:text-text-primary{% else %}bg-accent-start text-on-accent hover:bg-accent-hover{% endif %}">
                         {% if is_following %}Unfollow{% else %}Follow{% endif %}
                     </button>
                 </form>
@@ -88,7 +88,7 @@
     {% include "accounts/profile_games.html" %}
 </div>
 
-<div id="profile-list-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-bg-base/80 backdrop-blur-sm p-4 pt-16 sm:pt-24">
+<div id="profile-list-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 backdrop-blur-sm p-4 pt-16 sm:pt-24">
     <div class="glass-panel-elevated w-full max-w-md rounded-2xl border border-border-subtle/60 p-4">
         <div class="mb-3 flex items-center justify-between">
             <h2 id="profile-list-modal-title" class="text-lg font-bold text-text-primary"></h2>

@@ -48,22 +48,26 @@
 {% endblock %}
 
 {% block content %}
-<div class="mb-4 text-sm text-text-secondary">
-    <a href="{% url 'forum:category_list' %}" class="hover:text-text-primary">Forum</a>
+<a href="{% url 'forum:category_detail' thread.category.slug %}"
+   class="mb-4 inline-flex min-h-11 items-center text-sm text-text-secondary hover:text-text-primary sm:hidden">
+    &larr; Back to {{ thread.category.name }}
+</a>
+<div class="mb-4 hidden text-sm text-text-secondary sm:block">
+    <a href="{% url 'forum:category_list' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Forum</a>
     <span class="mx-1">/</span>
-    <a href="{% url 'forum:category_detail' thread.category.slug %}" class="hover:text-text-primary">{{ thread.category.name }}</a>
+    <a href="{% url 'forum:category_detail' thread.category.slug %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">{{ thread.category.name }}</a>
     <span class="mx-1">/</span>
     {{ thread.title }}
 </div>
 
 <div class="mb-1 flex flex-wrap items-center gap-2">
     {% if thread.is_pinned %}
-    <span class="inline-flex items-center rounded-full bg-accent-start/20 px-2 py-0.5 text-xs font-medium text-accent-end">Pinned</span>
+    <span class="spotlight-panel inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium text-accent-end">Pinned</span>
     {% endif %}
     {% if thread.is_locked %}
     <span class="inline-flex items-center rounded-full bg-surface-elevated px-2 py-0.5 text-xs font-medium text-text-secondary">Locked</span>
     {% endif %}
-    <h1 class="text-2xl font-bold text-text-primary">{{ thread.title }}</h1>
+    <h1 class="font-display text-2xl font-bold tracking-tight text-text-primary">{{ thread.title }}</h1>
 </div>
 <p class="mb-3 text-sm text-text-secondary">started by {{ thread.author.username }} &middot; {{ thread.created_at|date:"M j, Y" }}</p>
 
@@ -86,7 +90,7 @@
             <form method="post" action="{% url 'moderation:report' 'forum' 'post' post.pk %}" class="flex items-center gap-1">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.path }}">
-                <select name="reason" class="rounded border border-border-subtle bg-surface py-0.5 text-xs text-text-secondary">
+                <select name="reason" class="rounded border border-border-input bg-surface py-0.5 text-xs text-text-secondary">
                     {% for value, label in report_reasons %}
                     <option value="{{ value }}">{{ label }}</option>
                     {% endfor %}
@@ -104,7 +108,7 @@
 {% if posts.paginator.num_pages > 1 %}
 <nav class="mt-6 flex items-center justify-between text-sm">
     {% if posts.has_previous %}
-    <a href="?page={{ posts.previous_page_number }}" class="text-text-secondary underline underline-offset-2 hover:text-text-primary">&larr; Previous</a>
+    <a href="?page={{ posts.previous_page_number }}" class="inline-flex min-h-11 items-center text-text-secondary underline underline-offset-2 hover:text-text-primary sm:min-h-0">&larr; Previous</a>
     {% else %}
     <span class="text-text-secondary/40">&larr; Previous</span>
     {% endif %}
@@ -112,14 +116,14 @@
     <span class="text-text-secondary">Page {{ posts.number }} of {{ posts.paginator.num_pages }}</span>
 
     {% if posts.has_next %}
-    <a href="?page={{ posts.next_page_number }}" class="text-text-secondary underline underline-offset-2 hover:text-text-primary">Next &rarr;</a>
+    <a href="?page={{ posts.next_page_number }}" class="inline-flex min-h-11 items-center text-text-secondary underline underline-offset-2 hover:text-text-primary sm:min-h-0">Next &rarr;</a>
     {% else %}
     <span class="text-text-secondary/40">Next &rarr;</span>
     {% endif %}
 </nav>
 {% endif %}
 
-<div class="mt-8 max-w-2xl border-t border-border-subtle pt-6">
+<div id="reply-form" class="mt-8 max-w-2xl scroll-mt-20 border-t border-border-subtle pt-6{% if not thread.is_locked %} pb-20 sm:pb-0{% endif %}">
     {% if thread.is_locked %}
     <p class="text-sm text-text-secondary">This thread is locked — no new replies.</p>
     {% elif reply_form %}
@@ -130,18 +134,32 @@
         {% if field.name != "body" %}
         <div>
             <label class="mb-1 block text-sm font-medium text-text-secondary" for="{{ field.id_for_label }}">{{ field.label }}</label>
-            {{ field|add_class:"w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
+            {{ field|add_class:"w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
             {% for error in field.errors %}
-            <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+            <p class="mt-1 text-sm text-danger">{{ error }}</p>
             {% endfor %}
         </div>
         {% endif %}
         {% endfor %}
         {% include "components/rich_text_field.html" with field=reply_form.body placeholder="Write a reply..." %}
-        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">Reply</button>
+        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">Reply</button>
     </form>
     {% else %}
-    <a href="{% url 'login' %}?next={{ request.path }}" class="text-sm text-text-secondary underline underline-offset-2 hover:text-text-primary">Log in to reply</a>
+    <a href="{% url 'login' %}?next={{ request.path }}"
+       class="flex h-11 w-full items-center justify-center rounded-lg bg-accent-start px-4 text-sm font-bold text-on-accent transition hover:bg-accent-hover sm:inline-flex sm:h-auto sm:w-auto sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:font-normal sm:text-text-secondary sm:underline sm:underline-offset-2 sm:hover:text-text-primary">
+        Log in to reply
+    </a>
     {% endif %}
 </div>
+
+{% if not thread.is_locked %}
+<div data-sticky-bar class="fixed inset-x-0 z-30 border-t border-border-subtle bg-bg-base px-4 py-3 shadow-lg sm:hidden"
+     style="bottom: calc(67px + env(safe-area-inset-bottom))">
+    {% if reply_form %}
+    <a href="#reply-form" class="flex h-11 w-full items-center justify-center rounded-lg bg-accent-start text-sm font-bold text-on-accent transition hover:bg-accent-hover">Reply</a>
+    {% else %}
+    <a href="{% url 'login' %}?next={{ request.path }}" class="flex h-11 w-full items-center justify-center rounded-lg bg-accent-start text-sm font-bold text-on-accent transition hover:bg-accent-hover">Log in to reply</a>
+    {% endif %}
+</div>
+{% endif %}
 {% endblock %}

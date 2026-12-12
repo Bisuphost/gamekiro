@@ -32,9 +32,9 @@
 
 {% block content %}
 <div class="w-full space-y-6">
-    <section class="animate-fade-in-up flex flex-wrap items-end justify-between gap-4">
-        <div>
-            <h1 class="text-xl font-bold text-text-primary sm:text-2xl">
+    <section class="hero-glow animate-fade-in-up relative flex flex-wrap items-end justify-between gap-4 overflow-hidden p-4 sm:p-0">
+        <div class="relative z-10">
+            <h1 class="font-display text-xl font-bold tracking-tight text-text-primary sm:text-2xl">
                 {% if user.is_authenticated %}{{ greeting }}, {{ user.username }}{% else %}Welcome to GameKiro{% endif %}
             </h1>
             <p class="mt-1 text-sm text-text-secondary">
@@ -49,7 +49,7 @@
             </p>
         </div>
         {% if personal_stats %}
-        <div class="w-full sm:w-48">
+        <div class="relative z-10 w-full sm:w-48">
             <div class="flex items-center justify-between text-[11px] text-text-secondary">
                 <span>Karma Star badge</span>
                 <span>{{ personal_stats.karma_score }}/{{ personal_stats.karma_badge_threshold }}</span>
@@ -61,45 +61,75 @@
         {% endif %}
     </section>
 
-    <section class="grid animate-fade-in-up grid-cols-2 gap-2 [animation-delay:50ms] sm:grid-cols-4">
-        <div class="glass-panel rounded-lg border border-border-subtle/60 px-3 py-2.5 text-center">
-            <p class="text-lg font-bold text-text-primary">{{ site_stats.member_count }}</p>
-            <p class="text-[10px] uppercase tracking-wide text-text-secondary">Members</p>
+    {% if profile_onboarding %}
+    <section id="onboarding-card" class="glass-panel animate-fade-in-up rounded-xl border border-border-subtle/60 p-4">
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <h2 class="text-sm font-bold text-text-primary">Finish your profile</h2>
+                <p class="mt-0.5 text-xs text-text-secondary">{{ profile_onboarding.done_count }} of {{ profile_onboarding.total }} done</p>
+            </div>
+            <form method="post" action="{% url 'accounts:onboarding-dismiss' %}"
+                  hx-post="{% url 'accounts:onboarding-dismiss' %}" hx-target="#onboarding-card" hx-swap="outerHTML">
+                {% csrf_token %}
+                <button type="submit" aria-label="Dismiss"
+                        class="flex h-8 w-8 items-center justify-center rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </form>
         </div>
-        <div class="glass-panel rounded-lg border border-border-subtle/60 px-3 py-2.5 text-center">
-            <p class="text-lg font-bold text-text-primary">{{ site_stats.game_count }}</p>
-            <p class="text-[10px] uppercase tracking-wide text-text-secondary">Games</p>
+        <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-elevated">
+            <div class="h-full rounded-full bg-accent-start" style="width: {{ profile_onboarding.percent }}%"></div>
         </div>
-        <div class="glass-panel rounded-lg border border-border-subtle/60 px-3 py-2.5 text-center">
-            <p class="text-lg font-bold text-text-primary">{{ site_stats.post_count }}</p>
-            <p class="text-[10px] uppercase tracking-wide text-text-secondary">Forum Posts</p>
-        </div>
-        <div class="glass-panel rounded-lg border border-border-subtle/60 px-3 py-2.5 text-center">
-            <p class="text-lg font-bold text-text-primary">{{ site_stats.thread_count }}</p>
-            <p class="text-[10px] uppercase tracking-wide text-text-secondary">Threads</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+            {% for step in profile_onboarding.steps %}
+            {% if step.done %}
+            <span class="inline-flex items-center rounded-full bg-surface-elevated px-3 py-1 text-xs text-text-secondary line-through">{{ step.label }}</span>
+            {% else %}
+            <a href="{{ step.url }}" class="inline-flex min-h-11 items-center rounded-full border border-border-subtle px-3 py-1 text-xs font-medium text-text-primary hover:border-accent-end/40 sm:min-h-0">{{ step.label }}</a>
+            {% endif %}
+            {% endfor %}
         </div>
     </section>
+    {% endif %}
 
     <section class="animate-fade-in-up [animation-delay:75ms]">
         {% if featured_article %}
         <a href="{% url 'news:detail' featured_article.slug %}"
-           class="relative block overflow-hidden rounded-xl border border-border-subtle/60">
+           class="block overflow-hidden rounded-xl border border-border-subtle/60">
             {% if featured_article.cover_image %}
             <img src="{{ featured_article.cover_image.url }}" alt="{{ featured_article.title }}"
-                 class="absolute inset-0 h-full w-full object-cover">
+                 class="h-40 w-full object-cover sm:hidden">
             {% else %}
-            <div class="absolute inset-0 bg-surface"></div>
+            <div class="h-40 w-full bg-surface sm:hidden"></div>
             {% endif %}
-            <div class="relative flex h-48 flex-col justify-end p-4 sm:h-64 sm:p-6">
-                <div class="glass-panel-elevated max-w-2xl rounded-lg border border-border-subtle/60 p-3 sm:p-4">
-                    <p class="text-[11px] font-bold uppercase tracking-wide text-accent-end">Latest News</p>
-                    <h2 class="mt-1 text-lg font-bold text-text-primary sm:text-2xl">{{ featured_article.title }}</h2>
-                    {% if featured_article.summary %}
-                    <p class="mt-2 hidden text-sm text-text-secondary sm:block">{{ featured_article.summary|truncatewords:22 }}</p>
-                    {% endif %}
-                    <p class="mt-2 text-xs text-text-secondary">
-                        {% if featured_article.author %}{{ featured_article.author.username }} &middot; {% endif %}{{ featured_article.published_at|date:"M j, Y" }}
-                    </p>
+            <div class="p-4 sm:hidden">
+                <p class="text-[11px] font-bold uppercase tracking-wide text-accent-end">Latest News</p>
+                <h2 class="mt-1 text-lg font-bold text-text-primary">{{ featured_article.title }}</h2>
+                <p class="mt-2 text-xs text-text-secondary">
+                    {% if featured_article.author %}{{ featured_article.author.username }} &middot; {% endif %}{{ featured_article.published_at|date:"M j, Y" }}
+                </p>
+            </div>
+
+            <div class="relative hidden sm:block">
+                {% if featured_article.cover_image %}
+                <img src="{{ featured_article.cover_image.url }}" alt="{{ featured_article.title }}"
+                     class="absolute inset-0 h-full w-full object-cover">
+                {% else %}
+                <div class="absolute inset-0 bg-surface"></div>
+                {% endif %}
+                <div class="relative flex h-64 flex-col justify-end p-6">
+                    <div class="glass-panel-elevated max-w-2xl rounded-lg border border-border-subtle/60 p-4">
+                        <p class="text-[11px] font-bold uppercase tracking-wide text-accent-end">Latest News</p>
+                        <h2 class="mt-1 text-2xl font-bold text-text-primary">{{ featured_article.title }}</h2>
+                        {% if featured_article.summary %}
+                        <p class="mt-2 text-sm text-text-secondary">{{ featured_article.summary|truncatewords:22 }}</p>
+                        {% endif %}
+                        <p class="mt-2 text-xs text-text-secondary">
+                            {% if featured_article.author %}{{ featured_article.author.username }} &middot; {% endif %}{{ featured_article.published_at|date:"M j, Y" }}
+                        </p>
+                    </div>
                 </div>
             </div>
         </a>
@@ -110,13 +140,50 @@
         {% endif %}
     </section>
 
+    <section class="animate-fade-in-up sm:hidden">
+        <div class="mb-3 flex items-center justify-between">
+            <h2 class="flex items-center gap-2 text-base font-bold text-text-primary">
+                <span class="section-accent-bar"></span>
+                Latest Discussions
+            </h2>
+            <a href="{% url 'forum:category_list' %}" class="text-sm text-text-secondary hover:text-text-primary">View all</a>
+        </div>
+        <div class="space-y-3">
+            {% for thread in recent_discussions %}
+                {% include "components/discussion_row.html" with thread=thread %}
+            {% empty %}
+                {% include "components/empty_state.html" with title="No discussions yet" message="Be the first to start a conversation." action_url="forum:thread_create_any" action_text="Start the first thread" %}
+            {% endfor %}
+        </div>
+    </section>
+
+    {% if game_deals %}
+    <section class="animate-fade-in-up sm:hidden">
+        <div class="mb-3 flex items-center justify-between">
+            <h2 class="flex items-center gap-2 text-base font-bold text-text-primary">
+                <span class="section-accent-bar"></span>
+                Game Deals
+            </h2>
+            <a href="{% url 'marketplace:browse' %}" class="text-sm text-text-secondary hover:text-text-primary">View all</a>
+        </div>
+        <div class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1">
+            {% for product in game_deals %}
+                {% include "components/deal_card.html" with product=product %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
     <div class="grid animate-fade-in-up grid-cols-1 gap-6 [animation-delay:100ms] lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
             <section>
-                <h2 class="mb-3 text-base font-bold text-text-primary">Popular Forums</h2>
+                <h2 class="mb-3 flex items-center gap-2 text-base font-bold text-text-primary">
+                    <span class="section-accent-bar"></span>
+                    Popular Forums
+                </h2>
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {% for category in popular_categories %}
-                        {% include "components/forum_card.html" with category=category %}
+                        {% include "components/forum_card.html" with category=category compact=True %}
                     {% empty %}
                         {% include "components/empty_state.html" with title="No forums yet" message="Check back soon as the community starts sharing discussions." %}
                     {% endfor %}
@@ -125,7 +192,10 @@
 
             <section>
                 <div class="mb-3 flex items-center justify-between">
-                    <h2 class="text-base font-bold text-text-primary">Top Rated Games</h2>
+                    <h2 class="flex items-center gap-2 text-base font-bold text-text-primary">
+                        <span class="section-accent-bar"></span>
+                        Top Rated Games
+                    </h2>
                     <a href="{% url 'games:list' %}" class="text-sm text-text-secondary hover:text-text-primary">View all</a>
                 </div>
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -139,12 +209,15 @@
 
             <section>
                 <div class="mb-3 flex items-center justify-between">
-                    <h2 class="text-base font-bold text-text-primary">More News</h2>
+                    <h2 class="flex items-center gap-2 text-base font-bold text-text-primary">
+                        <span class="section-accent-bar"></span>
+                        More News
+                    </h2>
                     <a href="{% url 'news:list' %}" class="text-sm text-text-secondary hover:text-text-primary">View all</a>
                 </div>
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {% for article in latest_news %}
-                        {% include "components/news_card.html" with article=article %}
+                        {% include "components/news_card.html" with article=article compact=True %}
                     {% empty %}
                         {% include "components/empty_state.html" with title="No more news yet" message="Check back soon for community updates." %}
                     {% endfor %}
@@ -155,7 +228,7 @@
         <aside class="space-y-5 lg:col-span-1">
             <section class="glass-panel rounded-xl border border-border-subtle/60 p-3.5">
                 <h2 class="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-text-secondary">
-                    <span class="h-1.5 w-1.5 rounded-full bg-accent-cyan"></span>
+                    <span class="live-pulse-dot h-1.5 w-1.5 rounded-full bg-accent-cyan"></span>
                     Live Activity
                 </h2>
                 <div class="space-y-0.5">
@@ -176,7 +249,7 @@
                 </div>
             </section>
 
-            <section>
+            <section class="hidden sm:block">
                 <h2 class="mb-2.5 text-xs font-bold uppercase tracking-wide text-text-secondary">Top Contributors</h2>
                 <div class="space-y-2">
                     {% for contributor in top_contributors %}
@@ -187,7 +260,7 @@
                 </div>
             </section>
 
-            <section>
+            <section class="hidden sm:block">
                 <h2 class="mb-2.5 text-xs font-bold uppercase tracking-wide text-text-secondary">Latest Reviews</h2>
                 <div class="space-y-2">
                     {% for review in recent_reviews %}
@@ -198,7 +271,7 @@
                 </div>
             </section>
 
-            <section>
+            <section class="hidden sm:block">
                 <h2 class="mb-2.5 text-xs font-bold uppercase tracking-wide text-text-secondary">Recent Achievements</h2>
                 <div class="space-y-2">
                     {% for user_badge in recent_badges %}

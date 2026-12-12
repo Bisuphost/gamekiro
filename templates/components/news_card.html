@@ -1,3 +1,22 @@
+{% if compact %}
+<a href="{% url 'news:detail' article.slug %}"
+   class="glass-panel flex items-center gap-3 rounded-xl border border-border-subtle/60 p-3 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40 sm:flex-col sm:items-stretch sm:gap-3 sm:p-4">
+    {% if article.cover_image %}
+    <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="h-16 w-16 shrink-0 rounded-lg object-cover sm:h-32 sm:w-full">
+    {% else %}
+    <div class="h-16 w-16 shrink-0 rounded-lg bg-surface-elevated sm:h-32 sm:w-full"></div>
+    {% endif %}
+    <div class="min-w-0 flex-1 sm:flex-auto">
+        <p class="line-clamp-2 font-bold text-text-primary sm:line-clamp-none">{{ article.title }}</p>
+        {% if article.summary %}
+        <p class="mt-1 hidden text-sm text-text-secondary sm:line-clamp-2">{{ article.summary }}</p>
+        {% endif %}
+        <p class="mt-1 text-xs text-text-secondary sm:mt-2">
+            {% if article.author %}{{ article.author.username }} &middot; {% endif %}{{ article.published_at|date:"M j, Y" }}
+        </p>
+    </div>
+</a>
+{% else %}
 <a href="{% url 'news:detail' article.slug %}"
    class="glass-panel flex flex-col gap-3 rounded-xl border border-border-subtle/60 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40">
     {% if article.cover_image %}
@@ -15,3 +34,4 @@
         </p>
     </div>
 </a>
+{% endif %}

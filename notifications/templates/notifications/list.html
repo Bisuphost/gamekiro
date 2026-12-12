@@ -16,7 +16,7 @@
 {% if notifications.paginator.num_pages > 1 %}
 <nav class="mt-6 flex items-center justify-between text-sm">
     {% if notifications.has_previous %}
-    <a href="?page={{ notifications.previous_page_number }}" class="text-text-secondary underline underline-offset-2 hover:text-text-primary">&larr; Previous</a>
+    <a href="?page={{ notifications.previous_page_number }}" class="inline-flex min-h-11 items-center text-text-secondary underline underline-offset-2 hover:text-text-primary sm:min-h-0">&larr; Previous</a>
     {% else %}
     <span class="text-text-secondary/40">&larr; Previous</span>
     {% endif %}
@@ -24,7 +24,7 @@
     <span class="text-text-secondary">Page {{ notifications.number }} of {{ notifications.paginator.num_pages }}</span>
 
     {% if notifications.has_next %}
-    <a href="?page={{ notifications.next_page_number }}" class="text-text-secondary underline underline-offset-2 hover:text-text-primary">Next &rarr;</a>
+    <a href="?page={{ notifications.next_page_number }}" class="inline-flex min-h-11 items-center text-text-secondary underline underline-offset-2 hover:text-text-primary sm:min-h-0">Next &rarr;</a>
     {% else %}
     <span class="text-text-secondary/40">Next &rarr;</span>
     {% endif %}

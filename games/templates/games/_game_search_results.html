@@ -5,7 +5,7 @@
         data-game-id="{{ game.pk }}"
         data-game-title="{{ game.title }}">
     {% if game.cover_image %}
-    <img src="{{ game.cover_image.url }}" alt="" class="h-8 w-8 shrink-0 rounded object-cover">
+    <img src="{{ game.cover_image.url }}" alt="" loading="lazy" class="h-8 w-8 shrink-0 rounded object-cover">
     {% else %}
     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-surface-elevated text-xs font-bold text-text-primary">
         {{ game.title|first|upper }}

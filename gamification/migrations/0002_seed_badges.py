@@ -1,9 +1,9 @@
 from django.db import migrations
 
 BADGES = [
-    {"name": "Karma Star", "criteria_key": "karma_50", "icon": "🌟"},
-    {"name": "Prolific Poster", "criteria_key": "posts_10", "icon": "📝"},
-    {"name": "First Thread", "criteria_key": "first_thread", "icon": "🎉"},
+    {"name": "Karma Star", "criteria_key": "karma_50", "icon": "star"},
+    {"name": "Prolific Poster", "criteria_key": "posts_10", "icon": "pencil-square"},
+    {"name": "First Thread", "criteria_key": "first_thread", "icon": "rocket-launch"},
 ]
 
 

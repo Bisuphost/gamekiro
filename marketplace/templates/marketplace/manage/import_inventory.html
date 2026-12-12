@@ -13,11 +13,11 @@
         {% for field in form %}
         <div>
             <label class="text-sm font-medium text-text-secondary" for="{{ field.id_for_label }}">{{ field.label }}</label>
-            {{ field|add_class:"mt-1 block w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 font-normal text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
-            {% if field.errors %}<p class="mt-1 text-xs text-red-400">{{ field.errors|join:", " }}</p>{% endif %}
+            {{ field|add_class:"mt-1 block w-full rounded-lg border border-border-input bg-surface px-3 py-2 font-normal text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
+            {% if field.errors %}<p class="mt-1 text-xs text-danger">{{ field.errors|join:", " }}</p>{% endif %}
         </div>
         {% endfor %}
-        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">
+        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
             Import keys
         </button>
     </form>

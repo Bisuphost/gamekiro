@@ -1,6 +1,6 @@
 {% load widget_tweaks %}
 {% if form.non_field_errors %}
-<div class="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+<div class="mb-5 rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
     {% for error in form.non_field_errors %}
     <p>{{ error }}</p>
     {% endfor %}
@@ -9,12 +9,16 @@
 {% for field in form %}
 <div class="mb-4">
     <label class="mb-1.5 block text-sm font-medium text-text-secondary" for="{{ field.id_for_label }}">{{ field.label }}</label>
-    {{ field|add_class:"w-full rounded-lg border border-border-subtle bg-surface px-3 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end transition" }}
+    {% if field.field.widget.input_type == "password" %}
+    {% include "components/password_toggle_field.html" %}
+    {% else %}
+    {{ field|add_class:"w-full rounded-lg border border-border-input bg-surface px-3 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end transition" }}
+    {% endif %}
     {% if field.help_text %}
     <div class="mt-1.5 text-xs text-text-secondary">{{ field.help_text }}</div>
     {% endif %}
     {% for error in field.errors %}
-    <p class="mt-1.5 text-sm text-red-400">{{ error }}</p>
+    <p class="mt-1.5 text-sm text-danger">{{ error }}</p>
     {% endfor %}
 </div>
 {% endfor %}

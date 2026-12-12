@@ -1,0 +1,12 @@
+<a href="{% url 'forum:thread_detail' thread.category.slug thread.slug %}"
+   class="glass-panel flex items-center justify-between gap-3 rounded-xl border border-border-subtle/60 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40">
+    <div class="min-w-0 flex-1">
+        <p class="line-clamp-2 font-bold text-text-primary">{{ thread.title }}</p>
+        <p class="mt-1 text-xs text-text-secondary">
+            {{ thread.category.name }} &middot; {{ thread.author.username }} &middot; {{ thread.last_activity|timesince }} ago
+        </p>
+    </div>
+    <span class="shrink-0 rounded-full bg-surface-elevated px-2.5 py-1 text-xs text-text-secondary">
+        {{ thread.reply_count }} repl{{ thread.reply_count|pluralize:"y,ies" }}
+    </span>
+</a>

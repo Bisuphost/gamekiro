@@ -44,6 +44,8 @@ def game_list(request):
     if selected_tag:
         games = games.filter(tags__slug=selected_tag)
 
+    active_filter_count = sum(bool(value) for value in (selected_platform, selected_tag))
+
     return render(
         request,
         "games/game_list.html",
@@ -52,6 +54,7 @@ def game_list(request):
             "platforms": platforms,
             "selected_platform": selected_platform,
             "selected_tag": selected_tag,
+            "active_filter_count": active_filter_count,
         },
     )
 

@@ -20,15 +20,123 @@
   --color-surface: #262832;
   --color-surface-elevated: #2E313C;
   --color-border-subtle: #383B47;
+  --color-border-input: #383B47;
 
   --color-accent-start: #7C3AED;
   --color-accent-end: #A855F7;
+  --color-accent-hover: #8840FF;
   --color-accent-cyan: #22D3EE;
 
   --color-text-primary: #F1F3FA;
   --color-text-secondary: #99A1C4;
+  --color-text-muted: #878EB2;
+  --color-on-accent: #FFFFFF;
+
+  --color-danger: #F87171;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Light theme: overrides the design tokens above. Unlayered CSS always wins over
+   @theme's "theme" layer, so every utility and custom class built on these
+   variables repaints automatically — nothing else needs to change per-component. */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg-base: #F6F6FA;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #EDEDF4;
+  --color-border-subtle: #E1E1EA;
+  --color-border-input: #83859A;
+
+  --color-accent-start: #7C3AED;
+  --color-accent-end: #6D28D9;
+  --color-accent-hover: #6D28D9;
+  --color-accent-cyan: #0E7490;
+
+  --color-text-primary: #1A1B25;
+  --color-text-secondary: #45475A;
+  --color-text-muted: #5E6072;
+
+  --color-danger: #B91C1C;
+  --color-success: #166534;
+  --color-warning: #92400E;
+}
+
+/* Theme toggle icon crossfade, shared by the header/drawer toggles in
+   base.html and the standalone toggle in auth_base.html. */
+.theme-icon-wrap .icon-sun,
+.theme-icon-wrap .icon-moon {
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+html[data-theme="dark"] .theme-icon-wrap .icon-moon,
+html[data-theme="light"] .theme-icon-wrap .icon-sun {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  transform: rotate(-45deg);
+}
+
+/* logo.png's glow reads well on a dark backdrop but disappears on a light one,
+   so light mode swaps in logo-light.png (same mark, outlined instead of glowing). */
+html[data-theme="light"] .site-logo-dark,
+html[data-theme="dark"] .site-logo-light {
+  display: none;
+}
+
+/* Hide the scrollbar on swipeable rows (e.g. the Game Deals carousel) without
+   hiding the native horizontal scroll/snap behaviour itself. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Light mode cards sit on a near-white page background, so give them a thin
+   border and a soft shadow instead of relying on a background-color
+   difference alone — otherwise they melt into the page. */
+html[data-theme="light"] .glass-panel,
+html[data-theme="light"] .glass-panel-elevated,
+html[data-theme="light"] .flat-panel,
+html[data-theme="light"] .spotlight-panel {
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 1px 3px rgba(26, 27, 37, 0.08);
+}
+
+/* iOS Safari zooms the page on focus when a text field's font-size is under
+   16px. Force it site-wide on mobile instead of touching every form; this is
+   unlayered so it overrides Tailwind's text-sm/text-xs utilities regardless
+   of specificity. */
+@media (max-width: 639.98px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Browsers force their own background/text colour on autofilled inputs; the
+   huge transition delay is the standard trick to override it with our own
+   surface/text tokens instead of the native yellow/blue fill. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-primary);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset;
+  box-shadow: 0 0 0 1000px var(--color-surface) inset;
+  transition: background-color 600000s 0s, color 600000s 0s;
 }
 
 @keyframes fade-in-up {
@@ -42,8 +150,66 @@
   }
 }
 
+@keyframes badge-reveal {
+  0% {
+    transform: scale(0.5) rotate(-8deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes live-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
 .animate-fade-in-up {
   animation: fade-in-up 0.5s ease-out both;
+}
+
+.animate-badge-reveal {
+  animation: badge-reveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Badge rarity tiers, derived from Badge.rarity (no schema change — mapped from criteria_key). */
+.rarity-common {
+  background-color: var(--color-surface-elevated);
+}
+
+.rarity-uncommon {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent-cyan) 32%, transparent),
+    color-mix(in srgb, var(--color-accent-cyan) 12%, transparent)
+  );
+}
+
+.rarity-rare {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent-start) 38%, transparent),
+    color-mix(in srgb, var(--color-accent-end) 26%, transparent)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent-end) 45%, transparent),
+    0 8px 20px -10px color-mix(in srgb, var(--color-accent-start) 65%, transparent);
 }
 
 .glass-panel {
@@ -66,5 +232,208 @@
 }
 
 .glass-accent:hover {
-  background-color: color-mix(in srgb, var(--color-accent-start) 90%, black);
+  background-color: var(--color-accent-hover);
+}
+
+/* Flat surface: lighter-weight than glass-panel, for dense lists where every row doesn't need its own elevation. */
+.flat-panel {
+  background-color: var(--color-surface);
+}
+
+/* Spotlight surface: gradient border + glow, reserved for featured/live/pinned content so it reads as distinct from ordinary cards. */
+.spotlight-panel {
+  position: relative;
+  background-color: color-mix(in srgb, var(--color-surface-elevated) 95%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 0 1px color-mix(in srgb, var(--color-accent-end) 40%, transparent),
+    0 12px 32px -12px color-mix(in srgb, var(--color-accent-start) 55%, transparent);
+}
+
+.section-accent-bar {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-accent-start), var(--color-accent-cyan));
+  vertical-align: -0.15em;
+}
+
+.live-pulse-dot {
+  position: relative;
+}
+
+.live-pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  background: inherit;
+  animation: live-pulse 1.8s ease-out infinite;
+}
+
+.empty-icon-badge {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent-start) 28%, transparent),
+    color-mix(in srgb, var(--color-accent-cyan) 22%, transparent)
+  );
+}
+
+/* Deterministic gradient fills for letter-avatar fallbacks, picked by the avatar_gradient filter so cards don't all read as the same flat gray circle. */
+.avatar-grad-0 {
+  background: linear-gradient(145deg, var(--color-accent-start), var(--color-accent-end));
+}
+
+.avatar-grad-1 {
+  background: linear-gradient(145deg, var(--color-accent-end), var(--color-accent-cyan));
+}
+
+.avatar-grad-2 {
+  background: linear-gradient(145deg, var(--color-accent-cyan), var(--color-accent-start));
+}
+
+.avatar-grad-3 {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent-start) 70%, var(--color-surface-elevated)),
+    var(--color-surface-elevated)
+  );
+}
+
+/* Radial accent glow behind a hero/header section. Put on a positioned ancestor and add position:relative + overflow-hidden there. */
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% auto -10%;
+  height: 220px;
+  background: radial-gradient(
+    ellipse at top,
+    color-mix(in srgb, var(--color-accent-start) 30%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Below sm, hero sections hug their (shorter) content height, so the fixed
+   220px glow box used on desktop gets clipped by overflow-hidden mid-fade
+   instead of reaching its own transparent stop — a visible hard edge. Sizing
+   the box to the section's own height guarantees the fade completes inside
+   it at any content height. */
+@media (max-width: 639.98px) {
+  .hero-glow::before {
+    inset: 0;
+    height: 100%;
+  }
+}
+
+/* Pressed ("active") feedback for clickable buttons, cards and nav items.
+   Scoped to literal clickable surfaces (buttons, rounded links, card panels)
+   rather than every element. The :has() guard skips the panel-level press
+   when a nested form control is what's actually being pressed, so a card or
+   modal doesn't visibly shrink every time you click into a field inside it. */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled),
+  a[class*="rounded"],
+  .glass-panel,
+  .glass-panel-elevated,
+  .flat-panel,
+  .spotlight-panel {
+    transition: transform 100ms ease;
+  }
+
+  button:not(:disabled):active,
+  a[class*="rounded"]:active {
+    transform: scale(0.96);
+  }
+
+  .glass-panel:active:not(:has(input:active, textarea:active, select:active, button:active)),
+  .glass-panel-elevated:active:not(:has(input:active, textarea:active, select:active, button:active)),
+  .flat-panel:active:not(:has(input:active, textarea:active, select:active, button:active)),
+  .spotlight-panel:active:not(:has(input:active, textarea:active, select:active, button:active)) {
+    transform: scale(0.985);
+  }
+}
+
+/* Loading state shared by plain form submits (.is-loading, added by the
+   submit listener in base.html) and in-flight HTMX requests (.htmx-request,
+   managed by HTMX itself). Background polling elements (cart/notification
+   counts, nav stats) and the like-button — which already has its own
+   optimistic pending state — opt out via data-no-loading-indicator so they
+   don't flash on every 30s refresh or double up on feedback. */
+.is-loading,
+.htmx-request:not([data-no-loading-indicator]) {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.is-loading::after,
+.htmx-request:not([data-no-loading-indicator])::after {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.5em;
+  vertical-align: -0.15em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-loading::after,
+  .htmx-request:not([data-no-loading-indicator])::after {
+    animation: spin 0.6s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Toast stack: above the bottom nav on mobile (same safe-area-aware offset
+   as the sticky cart/reply/join bars), flush to the corner on desktop where
+   there's no bottom nav. JS (in base.html) nudges it further up if one of
+   those sticky bars happens to be showing underneath it. */
+.toast-stack {
+  bottom: calc(67px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .toast-stack {
+    bottom: 1.5rem;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toast-in 200ms ease-out both;
+  }
+
+  .toast.is-leaving {
+    transition: opacity 150ms ease, transform 150ms ease;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast.is-leaving {
+    transition: opacity 120ms linear;
+    opacity: 0;
+  }
 }

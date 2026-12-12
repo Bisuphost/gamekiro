@@ -1,10 +1,11 @@
 {% if user_badges %}
 <div class="flex flex-wrap gap-2">
     {% for user_badge in user_badges %}
-    <span class="inline-flex items-center gap-1 rounded-full bg-accent-start/20 text-accent-end text-xs font-medium px-2.5 py-1"
+    <span class="rarity-{{ user_badge.badge.rarity }} {% if user_badge.is_recent %}animate-badge-reveal{% endif %} inline-flex items-center gap-1 rounded-full text-text-primary text-xs font-medium px-2.5 py-1 [&_svg]:h-3.5 [&_svg]:w-3.5"
           title="{{ user_badge.badge.description }}">
-        {% if user_badge.badge.icon %}<span>{{ user_badge.badge.icon }}</span>{% endif %}
+        {% include "components/badge_icon.html" with badge=user_badge.badge %}
         <span>{{ user_badge.badge.name }}</span>
+        {% if user_badge.is_recent %}<span class="ml-0.5 rounded-full bg-accent-cyan px-1 text-[9px] font-bold leading-none text-bg-base">NEW</span>{% endif %}
     </span>
     {% endfor %}
 </div>

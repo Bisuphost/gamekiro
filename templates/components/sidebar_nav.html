@@ -1,12 +1,12 @@
 <a href="{% url 'forum:thread_create_any' %}"
-   class="mb-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent-start px-3 py-1.5 text-sm font-bold text-white transition hover:brightness-110">
+   class="mb-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent-start px-3 py-1.5 text-sm font-bold text-white transition hover:bg-accent-hover">
     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
     </svg>
     New Thread
 </a>
 
-<p class="mb-1 px-2.5 pt-1 text-[11px] font-bold uppercase tracking-wider text-text-secondary/70">Main</p>
+<p class="mb-1 px-2.5 pt-1 text-[11px] font-bold uppercase tracking-wider text-text-secondary/85">Main</p>
 <a href="{% url 'core:home' %}"
    class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.app_name == 'core' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}">
     <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -43,7 +43,7 @@
     News
 </a>
 
-<p class="mb-1 px-2.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-text-secondary/70">Store</p>
+<p class="mb-1 px-2.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-text-secondary/85">Store</p>
 <a href="{% url 'marketplace:home' %}"
    class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.app_name == 'marketplace' and request.resolver_match.url_name == 'home' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}">
     <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -53,7 +53,7 @@
 </a>
 {% if user.is_authenticated %}
 <a href="{% url 'marketplace:cart' %}"
-   class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.url_name == 'cart' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}"
+   class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.url_name == 'cart' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}" data-no-loading-indicator
    hx-get="{% url 'marketplace:cart_count' %}" hx-trigger="load, every 30s" hx-target="#{{ prefix }}-cart-count" hx-swap="innerHTML">
     <span class="flex items-center gap-3">
         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -87,9 +87,9 @@
 {% endif %}
 
 {% if user.is_authenticated %}
-<p class="mb-1 px-2.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-text-secondary/70">Community</p>
+<p class="mb-1 px-2.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-text-secondary/85">Community</p>
 <a href="{% url 'messaging:inbox' %}"
-   class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.app_name == 'messaging' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}"
+   class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.app_name == 'messaging' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}" data-no-loading-indicator
    hx-get="{% url 'messaging:unread-count' %}" hx-trigger="load, every 30s" hx-target="#{{ prefix }}-message-unread" hx-swap="innerHTML">
     <span class="flex items-center gap-3">
         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -100,7 +100,7 @@
     <span id="{{ prefix }}-message-unread">{% include "messaging/_unread_count.html" %}</span>
 </a>
 <a href="{% url 'notifications:list' %}"
-   class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.app_name == 'notifications' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}"
+   class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.app_name == 'notifications' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}" data-no-loading-indicator
    hx-get="{% url 'notifications:unread-count' %}" hx-trigger="load, every 30s" hx-target="#{{ prefix }}-notification-unread" hx-swap="innerHTML">
     <span class="flex items-center gap-3">
         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -120,7 +120,7 @@
 {% endif %}
 
 {% if user.is_staff or perms.marketplace.view_dashboard %}
-<p class="mb-1 px-2.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-text-secondary/70">Admin</p>
+<p class="mb-1 px-2.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-text-secondary/85">Admin</p>
 {% if perms.marketplace.view_dashboard %}
 <a href="{% url 'marketplace:manage_dashboard' %}"
    class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm transition {% if request.resolver_match.url_name == 'manage_dashboard' %}bg-accent-start/12 font-bold text-accent-end{% else %}text-text-secondary hover:bg-surface-elevated hover:text-text-primary{% endif %}">

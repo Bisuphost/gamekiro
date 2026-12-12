@@ -5,7 +5,7 @@
 
 {% block content %}
 <div class="mb-4 text-sm text-text-secondary">
-    <a href="{% url 'tournaments:tournament_list' %}" class="hover:text-text-primary">Tournaments</a>
+    <a href="{% url 'tournaments:tournament_list' %}" class="inline-flex min-h-11 items-center hover:text-text-primary sm:min-h-0">Tournaments</a>
     <span class="mx-1">/</span>
     {% if is_new %}New{% else %}{{ tournament.title }}{% endif %}
 </div>
@@ -20,16 +20,16 @@
     {% for field in form %}
     <div>
         <label class="mb-1 block text-sm font-medium text-text-secondary" for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field|add_class:"w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
+        {{ field|add_class:"w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
         {% if field.help_text %}
         <p class="mt-1 text-sm text-text-secondary">{{ field.help_text }}</p>
         {% endif %}
         {% for error in field.errors %}
-        <p class="mt-1 text-sm text-red-400">{{ error }}</p>
+        <p class="mt-1 text-sm text-danger">{{ error }}</p>
         {% endfor %}
     </div>
     {% endfor %}
-    <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-text-primary transition hover:brightness-110">
+    <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
         {% if is_new %}List tournament{% else %}Save changes{% endif %}
     </button>
 </form>

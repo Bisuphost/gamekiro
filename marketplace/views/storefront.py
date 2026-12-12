@@ -49,6 +49,8 @@ def browse(request):
 
     products = products.order_by(SORT_OPTIONS.get(sort, "-created_at"))
 
+    active_filter_count = sum(bool(value) for value in (query, platform_slug, region_code))
+
     return render(
         request,
         "marketplace/browse.html",
@@ -60,6 +62,7 @@ def browse(request):
             "selected_platform": platform_slug,
             "selected_region": region_code,
             "selected_sort": sort,
+            "active_filter_count": active_filter_count,
         },
     )
 

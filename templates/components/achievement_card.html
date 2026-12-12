@@ -1,15 +1,13 @@
 <a href="{% url 'accounts:profile' user_badge.user.username %}"
-   class="glass-panel flex items-center gap-3 rounded-xl border border-border-subtle/60 p-3 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40">
-    {% if user_badge.user.profile.avatar %}
-    <img src="{{ user_badge.user.profile.avatar.url }}" alt="{{ user_badge.user.username }}"
-         class="h-9 w-9 shrink-0 rounded-full object-cover">
-    {% else %}
-    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-elevated text-sm font-bold text-text-primary">
-        {{ user_badge.user.username|first|upper }}
+   class="{% if user_badge.is_recent %}animate-badge-reveal{% endif %} glass-panel flex items-center gap-3 rounded-xl border border-border-subtle/60 p-3 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40">
+    <div class="rarity-{{ user_badge.badge.rarity }} relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-text-primary">
+        {% include "components/badge_icon.html" with badge=user_badge.badge %}
+        {% if user_badge.is_recent %}
+        <span class="absolute -right-1 -top-1 rounded-full bg-accent-cyan px-1 text-[9px] font-bold leading-none text-bg-base">NEW</span>
+        {% endif %}
     </div>
-    {% endif %}
     <div class="min-w-0 flex-1">
-        <p class="truncate text-sm font-bold text-text-primary">{{ user_badge.user.username }}</p>
-        <p class="truncate text-xs text-text-secondary">earned {{ user_badge.badge.name }}</p>
+        <p class="truncate text-sm font-bold text-text-primary">{{ user_badge.badge.name }}</p>
+        <p class="truncate text-xs text-text-secondary">{{ user_badge.user.username }} &middot; {{ user_badge.awarded_at|timesince }} ago</p>
     </div>
 </a>

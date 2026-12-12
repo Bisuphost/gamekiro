@@ -3,17 +3,16 @@
 {% block title %}Forum{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-2xl font-bold text-text-primary">Forum</h1>
+<section class="hero-glow relative mb-8 overflow-hidden p-4 sm:p-0">
+    <div class="relative z-10">
+        <h1 class="font-display text-3xl font-bold tracking-tight text-text-primary">Forum</h1>
+        <p class="mt-1 text-sm text-text-secondary">Browse categories, join the discussion, or start your own thread.</p>
+    </div>
+</section>
 
-<div class="space-y-3">
+<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
     {% for category in categories %}
-    <a href="{% url 'forum:category_detail' category.slug %}"
-       class="glass-panel block rounded-xl border border-border-subtle/60 p-5 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40">
-        <h2 class="text-lg font-bold text-text-primary">{{ category.name }}</h2>
-        {% if category.description %}
-        <p class="mt-1 text-sm text-text-secondary">{{ category.description }}</p>
-        {% endif %}
-    </a>
+        {% include "components/forum_card.html" with category=category %}
     {% empty %}
         {% include "components/empty_state.html" with title="No categories yet" message="Check back soon as the community starts sharing discussions." %}
     {% endfor %}

@@ -5,7 +5,7 @@
 
 {% block content %}
 <div class="text-sm text-text-secondary mb-4">
-    <a href="{% url 'accounts:profile-detail' request.user.username %}" class="hover:text-text-primary hover:underline">{{ request.user.username }}</a>
+    <a href="{% url 'accounts:profile-detail' request.user.username %}" class="inline-flex min-h-11 items-center hover:text-text-primary hover:underline sm:min-h-0">{{ request.user.username }}</a>
     <span class="mx-1">/</span>
     Edit profile
 </div>
@@ -18,14 +18,14 @@
     {% for field in form %}
     <div>
         <label class="block text-sm font-medium text-text-secondary mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field|add_class:"w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
+        {{ field|add_class:"w-full rounded-lg border border-border-input bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent-end" }}
         {% for error in field.errors %}
-        <p class="text-sm text-red-400 mt-1">{{ error }}</p>
+        <p class="text-sm text-danger mt-1">{{ error }}</p>
         {% endfor %}
     </div>
     {% endfor %}
     <div class="flex items-center gap-3">
-        <button type="submit" class="rounded-lg bg-accent-start text-text-primary py-2 px-4 text-sm font-bold hover:brightness-110 transition">Save profile</button>
+        <button type="submit" class="rounded-lg bg-accent-start text-on-accent py-2 px-4 text-sm font-bold hover:bg-accent-hover transition">Save profile</button>
         <a href="{% url 'accounts:profile-detail' request.user.username %}" class="text-sm text-text-secondary underline underline-offset-2 hover:text-text-primary">Cancel</a>
     </div>
 </form>

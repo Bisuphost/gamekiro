@@ -5,10 +5,12 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
 
 from forum.models import Post
 from gamification.models import UserBadge
@@ -60,6 +62,7 @@ def profile_edit(request):
     form = ProfileForm(request.POST or None, request.FILES or None, instance=request.user.profile)
     if request.method == "POST" and form.is_valid():
         form.save()
+        messages.success(request, "Profile updated.")
         return redirect("accounts:profile-detail", username=request.user.username)
     return render(request, "accounts/profile_edit.html", {"form": form})
 
@@ -255,6 +258,16 @@ def profile_setup(request):
         form = ProfileForm(instance=request.user.profile)
 
     return render(request, "accounts/profile_setup.html", {"form": form})
+
+
+@login_required
+@require_POST
+def onboarding_dismiss(request):
+    request.user.profile.onboarding_dismissed_at = timezone.now()
+    request.user.profile.save(update_fields=["onboarding_dismissed_at"])
+    if request.htmx:
+        return HttpResponse("")
+    return redirect("core:home")
 
 
 def profile(request, username):
