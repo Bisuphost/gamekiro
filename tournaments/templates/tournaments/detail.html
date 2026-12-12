@@ -5,6 +5,14 @@
 
 {% block meta_description %}{% filter truncatechars:157 %}{{ tournament.title }}: a {{ tournament.game.title }} tournament on GameKiro, hosted by {{ tournament.organizer.display_name }}.{% endfilter %}{% endblock %}
 
+{% block og_title %}{{ tournament.title }} | GameKiro Tournaments{% endblock %}
+
+{% block og_description %}{% filter truncatechars:157 %}{{ tournament.title }}: a {{ tournament.game.title }} tournament on GameKiro, hosted by {{ tournament.organizer.display_name }}.{% endfilter %}{% endblock %}
+
+{% block twitter_title %}{{ tournament.title }} | GameKiro Tournaments{% endblock %}
+
+{% block twitter_description %}{% filter truncatechars:157 %}{{ tournament.title }}: a {{ tournament.game.title }} tournament on GameKiro, hosted by {{ tournament.organizer.display_name }}.{% endfilter %}{% endblock %}
+
 {% block structured_data %}
 <script type="application/ld+json">{{ structured_data|ld_json }}</script>
 <script type="application/ld+json">{{ breadcrumb_data|ld_json }}</script>

@@ -3,6 +3,7 @@ import re
 from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils import timezone
 
@@ -96,7 +97,11 @@ def article_detail(request, slug):
         }
         if article.author
         else {"@type": "Organization", "name": "GameKiro"},
-        "publisher": {"@type": "Organization", "name": "GameKiro"},
+        "publisher": {
+            "@type": "Organization",
+            "name": "GameKiro",
+            "logo": {"@type": "ImageObject", "url": absolute_url(static("img/logo.png"))},
+        },
     }
     if article.summary:
         structured_data["description"] = article.summary

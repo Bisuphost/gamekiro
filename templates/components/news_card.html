@@ -2,7 +2,7 @@
 <a href="{% url 'news:detail' article.slug %}"
    class="glass-panel flex items-center gap-3 rounded-xl border border-border-subtle/60 p-3 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40 sm:flex-col sm:items-stretch sm:gap-3 sm:p-4">
     {% if article.cover_image %}
-    <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="h-16 w-16 shrink-0 rounded-lg object-cover sm:h-32 sm:w-full">
+    <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="h-16 w-16 shrink-0 rounded-lg object-cover sm:h-32 sm:w-full" loading="lazy">
     {% else %}
     <div class="h-16 w-16 shrink-0 rounded-lg bg-surface-elevated sm:h-32 sm:w-full"></div>
     {% endif %}
@@ -20,7 +20,7 @@
 <a href="{% url 'news:detail' article.slug %}"
    class="glass-panel flex flex-col gap-3 rounded-xl border border-border-subtle/60 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40">
     {% if article.cover_image %}
-    <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="h-32 w-full rounded-lg object-cover">
+    <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="h-32 w-full rounded-lg object-cover" loading="lazy">
     {% else %}
     <div class="h-32 w-full rounded-lg bg-surface-elevated"></div>
     {% endif %}

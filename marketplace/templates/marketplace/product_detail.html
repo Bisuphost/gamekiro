@@ -8,6 +8,16 @@
 
 {% block og_image %}{% if product.game.cover_image %}{{ product.game.cover_image.url|absolute_media_url }}{% else %}{{ default_og_image }}{% endif %}{% endblock %}
 
+{% block twitter_image %}{% if product.game.cover_image %}{{ product.game.cover_image.url|absolute_media_url }}{% else %}{{ default_og_image }}{% endif %}{% endblock %}
+
+{% block og_title %}{{ product.game.title }} | GameKiro Store{% endblock %}
+
+{% block og_description %}{% if product.description %}{{ product.description|truncatewords:30 }}{% else %}Buy a verified {{ product.game.title }} key on GameKiro.{% endif %}{% endblock %}
+
+{% block twitter_title %}{{ product.game.title }} | GameKiro Store{% endblock %}
+
+{% block twitter_description %}{% if product.description %}{{ product.description|truncatewords:30 }}{% else %}Buy a verified {{ product.game.title }} key on GameKiro.{% endif %}{% endblock %}
+
 {% block structured_data %}
 <script type="application/ld+json">{{ structured_data|ld_json }}</script>
 {% endblock %}

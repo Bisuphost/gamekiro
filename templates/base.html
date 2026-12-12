@@ -20,8 +20,13 @@
     <meta property="og:site_name" content="GameKiro">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{% block og_title %}GameKiro{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}GameKiro is a community platform to buy and sell game keys, join tournaments, and discuss games in the forum.{% endblock %}">
     <meta property="og:image" content="{% block og_image %}{{ default_og_image }}{% endblock %}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}GameKiro{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}GameKiro is a community platform to buy and sell game keys, join tournaments, and discuss games in the forum.{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}{{ default_og_image }}{% endblock %}">
     <meta name="theme-color" content="#1E2029">
     <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
     <link rel="apple-touch-icon" href="{% static 'img/logo.png' %}">

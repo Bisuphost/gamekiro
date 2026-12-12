@@ -2,6 +2,8 @@
 
 {% block title %}Games | GameKiro{% endblock %}
 
+{% block meta_description %}Browse the GameKiro game directory by platform and tag, with reviews, discussion, and game keys for every title.{% endblock %}
+
 {% block content %}
 <div class="space-y-6">
     <div>
@@ -50,7 +52,7 @@
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {% for game in games %}
         <article class="glass-panel overflow-hidden rounded-xl border border-border-subtle/60 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40">
-            {% if game.cover_image %}<img src="{{ game.cover_image.url }}" alt="{{ game.title }} cover" class="h-48 w-full object-cover">{% endif %}
+            {% if game.cover_image %}<img src="{{ game.cover_image.url }}" alt="{{ game.title }} cover" class="h-48 w-full object-cover" loading="lazy">{% endif %}
             <div class="p-4">
                 <h2 class="text-xl font-bold"><a href="{% url 'games:detail' game.slug %}" class="text-text-primary hover:underline">{{ game.title }}</a></h2>
                 <p class="mt-2 text-sm text-text-secondary">{{ game.description|truncatewords:24 }}</p>

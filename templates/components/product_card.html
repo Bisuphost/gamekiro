@@ -2,7 +2,7 @@
 <article class="glass-panel overflow-hidden rounded-xl border border-border-subtle/60 transition duration-200 hover:-translate-y-0.5 hover:border-accent-end/40">
     <a href="{% url 'marketplace:product_detail' product.slug %}" class="block">
         {% if product.game.cover_image %}
-            <img src="{{ product.game.cover_image.url }}" alt="{{ product.game.title }} cover" class="h-40 w-full object-cover">
+            <img src="{{ product.game.cover_image.url }}" alt="{{ product.game.title }} cover" class="h-40 w-full object-cover" loading="lazy">
         {% else %}
             <div class="flex h-40 w-full items-center justify-center bg-surface-elevated text-3xl font-bold text-text-secondary">
                 {{ product.game.title|first|upper }}

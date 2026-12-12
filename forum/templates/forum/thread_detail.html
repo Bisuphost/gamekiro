@@ -6,6 +6,14 @@
 
 {% block meta_description %}{{ meta_description }}{% endblock %}
 
+{% block og_title %}{{ thread.title }} | GameKiro Forum{% endblock %}
+
+{% block og_description %}{{ meta_description }}{% endblock %}
+
+{% block twitter_title %}{{ thread.title }} | GameKiro Forum{% endblock %}
+
+{% block twitter_description %}{{ meta_description }}{% endblock %}
+
 {% block structured_data %}
 <script type="application/ld+json">{{ structured_data|ld_json }}</script>
 {% endblock %}
