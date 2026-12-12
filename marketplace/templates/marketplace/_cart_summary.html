@@ -45,7 +45,7 @@
     </div>
 
     {% url 'marketplace:checkout' as checkout_url %}
-    {% button variant="primary" size="lg" href=checkout_url css_class="mt-4 w-full justify-center" %}Proceed to checkout{% endbutton %}
+    {% button variant="primary" size="md" href=checkout_url css_class="mt-4 w-full justify-center" %}Proceed to checkout{% endbutton %}
     {% else %}
         {% include "components/empty_state.html" with title="Your cart is empty" action_url="marketplace:browse" action_text="Browse the store" %}
     {% endif %}

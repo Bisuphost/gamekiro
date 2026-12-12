@@ -115,7 +115,7 @@
     {% url 'login' as login_url %}
     {% with next_enc=request.path|urlencode %}
     {% with login_with_next=login_url|add:"?next="|add:next_enc %}
-    {% button variant="primary" size="lg" href=login_with_next css_class="w-full sm:w-auto" %}
+    {% button variant="primary" size="md" href=login_with_next css_class="w-full sm:w-auto" %}
         Log in to join
     {% endbutton %}
     {% endwith %}
@@ -130,7 +130,7 @@
     {% elif tournament.is_joinable %}
     <form method="post" action="{% url 'tournaments:tournament_join' tournament.slug %}" class="w-full sm:w-auto">
         {% csrf_token %}
-        {% button variant="primary" size="lg" type="submit" css_class="w-full sm:w-auto" %}
+        {% button variant="primary" size="md" type="submit" css_class="w-full sm:w-auto" %}
             Join tournament
         {% endbutton %}
     </form>

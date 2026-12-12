@@ -38,9 +38,9 @@
         {% csrf_token %}
         {% include "marketplace/_payment_method_picker.html" %}
         {% if not payment_providers %}
-        {% button variant="primary" size="lg" type="submit" disabled=True css_class="mt-4 w-full" %}Place order &middot; {{ priced.total_minor|money:priced.currency }}{% endbutton %}
+        {% button variant="primary" size="md" type="submit" disabled=True css_class="mt-4 w-full" %}Place order &middot; {{ priced.total_minor|money:priced.currency }}{% endbutton %}
         {% else %}
-        {% button variant="primary" size="lg" type="submit" css_class="mt-4 w-full" %}Place order &middot; {{ priced.total_minor|money:priced.currency }}{% endbutton %}
+        {% button variant="primary" size="md" type="submit" css_class="mt-4 w-full" %}Place order &middot; {{ priced.total_minor|money:priced.currency }}{% endbutton %}
         {% endif %}
     </form>
     {% else %}

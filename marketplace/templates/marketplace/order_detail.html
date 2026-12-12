@@ -27,9 +27,9 @@
         {% csrf_token %}
         {% include "marketplace/_payment_method_picker.html" %}
         {% if not payment_providers %}
-        {% button variant="primary" size="lg" type="submit" disabled=True css_class="w-full" %}Pay now &middot; {{ order.total_minor|money:order.currency }}{% endbutton %}
+        {% button variant="primary" size="md" type="submit" disabled=True css_class="w-full" %}Pay now &middot; {{ order.total_minor|money:order.currency }}{% endbutton %}
         {% else %}
-        {% button variant="primary" size="lg" type="submit" css_class="w-full" %}Pay now &middot; {{ order.total_minor|money:order.currency }}{% endbutton %}
+        {% button variant="primary" size="md" type="submit" css_class="w-full" %}Pay now &middot; {{ order.total_minor|money:order.currency }}{% endbutton %}
         {% endif %}
         {% if order.reservation_expires_at %}<p class="text-xs text-text-secondary">Your items are reserved until {{ order.reservation_expires_at|date:"P" }}.</p>{% endif %}
     </form>

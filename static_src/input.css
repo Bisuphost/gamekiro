@@ -479,9 +479,9 @@ input:-webkit-autofill:focus {
   }
 
   .btn-md {
-    height: 2.75rem;
-    padding-inline: 1.25rem;
-    font-size: 0.9375rem;
+    height: 2.5rem;
+    padding-inline: 1.125rem;
+    font-size: 0.875rem;
   }
 
   .btn-lg {
@@ -491,8 +491,8 @@ input:-webkit-autofill:focus {
   }
 
   .btn-icon {
-    height: 2.75rem;
-    width: 2.75rem;
+    height: 2.5rem;
+    width: 2.5rem;
     padding: 0;
     flex-shrink: 0;
   }
