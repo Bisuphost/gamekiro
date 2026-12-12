@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load marketplace_tags %}
+{% load ui_tags %}
 
 {% block title %}Checkout | GameKiro Store{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
@@ -36,9 +37,11 @@
     <form method="post" action="{% url 'marketplace:checkout_confirm' %}">
         {% csrf_token %}
         {% include "marketplace/_payment_method_picker.html" %}
-        <button type="submit" {% if not payment_providers %}disabled{% endif %} class="mt-4 w-full rounded-lg bg-accent-start px-4 py-3 text-sm font-bold text-on-accent transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50">
-            Place order &middot; {{ priced.total_minor|money:priced.currency }}
-        </button>
+        {% if not payment_providers %}
+        {% button variant="primary" size="lg" type="submit" disabled=True css_class="mt-4 w-full" %}Place order &middot; {{ priced.total_minor|money:priced.currency }}{% endbutton %}
+        {% else %}
+        {% button variant="primary" size="lg" type="submit" css_class="mt-4 w-full" %}Place order &middot; {{ priced.total_minor|money:priced.currency }}{% endbutton %}
+        {% endif %}
     </form>
     {% else %}
         {% include "components/empty_state.html" with title="Your cart is empty" action_url="marketplace:browse" action_text="Browse the store" %}

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load seo_tags %}
+{% load ui_tags %}
 
 {% block title %}{{ article.title }} | GameKiro News{% endblock %}
 
@@ -46,10 +47,7 @@
     <div class="mt-6 whitespace-pre-line leading-7 text-text-primary">{{ article.body }}</div>
 
     <div class="mt-8 border-t border-border-subtle/60 pt-6">
-        <a href="{{ discuss_url }}"
-           class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent-start px-4 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
-            Discuss in forum
-        </a>
+        {% button variant="primary" size="md" href=discuss_url %}Discuss in forum{% endbutton %}
     </div>
 
     {% if other_articles %}

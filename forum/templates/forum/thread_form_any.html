@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
+{% load ui_tags %}
 
 {% block title %}New thread{% endblock %}
 
@@ -36,6 +37,6 @@
     {% endif %}
     {% endfor %}
     {% include "components/rich_text_field.html" with field=form.body placeholder="Write your post..." %}
-    <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">Post thread</button>
+    {% button type="submit" variant="primary" size="lg" css_class="w-full sm:w-auto" %}Post thread{% endbutton %}
 </form>
 {% endblock %}

@@ -13,13 +13,14 @@
             data-liked="{{ liked|yesno:'true,false' }}"
             data-label="{{ label|default:'Like' }}"
             data-active-label="{{ active_label|default:'Liked' }}"
-            class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition duration-150 sm:min-h-0 {% if liked %}bg-accent-start text-on-accent hover:bg-accent-hover{% else %}border border-border-subtle text-text-secondary hover:border-accent-end/40 hover:text-text-primary{% endif %}">
+            aria-pressed="{{ liked|yesno:'true,false' }}"
+            class="chip{% if liked %} is-selected{% endif %}">
             <span class="like-label">{% if liked %}{{ active_label|default:'Liked' }}{% else %}{{ label|default:'Like' }}{% endif %}</span>
             <span class="like-count tabular-nums">{{ count }}</span>
         </button>
     </form>
     {% else %}
-    <span class="inline-flex items-center gap-1.5 rounded-full border border-border-subtle px-3 py-1 text-xs font-medium text-text-secondary">
+    <span class="chip">
         <span>{{ label|default:'Like' }}</span>
         <span class="tabular-nums">{{ count }}</span>
     </span>

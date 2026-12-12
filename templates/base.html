@@ -187,11 +187,10 @@
                         </button>
                     </form>
                 {% else %}
-                    <a href="{% url 'login' %}" class="hidden text-sm text-text-secondary hover:text-text-primary sm:block">Log in</a>
-                    <a href="{% url 'accounts:signup' %}"
-                       class="rounded-lg bg-accent-start px-3 py-1.5 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
-                        Sign up
-                    </a>
+                    {% url 'login' as login_url %}
+                    {% url 'accounts:signup' as signup_url %}
+                    {% button variant="ghost" size="md" href=login_url css_class="hidden sm:inline-flex" %}Log in{% endbutton %}
+                    {% button variant="primary" size="md" href=signup_url %}Sign up{% endbutton %}
                 {% endif %}
                 <button type="button" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
                         class="relative rounded-lg p-3 text-text-secondary transition-colors hover:bg-surface hover:text-text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-end lg:hidden lg:p-2">
@@ -228,10 +227,11 @@
                 {% if user.is_authenticated %}
                 <form method="post" action="{% url 'logout' %}" class="mt-1 sm:hidden">
                     {% csrf_token %}
-                    <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-sm text-text-secondary hover:bg-surface hover:text-text-primary">Log out</button>
+                    {% button variant="ghost" size="md" type="submit" css_class="w-full justify-start" %}Log out{% endbutton %}
                 </form>
                 {% else %}
-                <a href="{% url 'login' %}" class="mt-1 block rounded-lg px-3 py-2 text-sm text-text-secondary hover:bg-surface hover:text-text-primary sm:hidden">Log in</a>
+                {% url 'login' as drawer_login_url %}
+                {% button variant="ghost" size="md" href=drawer_login_url css_class="mt-1 w-full justify-start sm:hidden" %}Log in{% endbutton %}
                 {% endif %}
                 <button type="button" data-theme-toggle aria-label="Toggle color theme"
                         class="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-text-secondary hover:bg-surface hover:text-text-primary sm:hidden">
@@ -253,12 +253,11 @@
         <div class="glass-panel-elevated w-full max-w-md rounded-2xl border border-border-subtle/60 p-4">
             <div class="mb-3 flex items-center justify-between">
                 <h2 class="text-lg font-bold text-text-primary">Notifications</h2>
-                <button type="button" id="notifications-modal-close" aria-label="Close"
-                        class="rounded-lg p-1 text-text-secondary hover:bg-surface hover:text-text-primary">
+                {% button variant="ghost" size="icon" id="notifications-modal-close" aria_label="Close" %}
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                     </svg>
-                </button>
+                {% endbutton %}
             </div>
             <div id="notifications-modal-content" class="max-h-[70vh] overflow-y-auto">
                 <p class="py-10 text-center text-sm text-text-secondary">Loading&hellip;</p>
@@ -565,13 +564,13 @@
          style="bottom: calc(67px + env(safe-area-inset-bottom))">
         <p class="truncate text-sm text-text-primary">Join GameKiro &mdash; it&rsquo;s free.</p>
         <div class="flex shrink-0 items-center gap-1">
-            <a href="{% url 'accounts:signup' %}" class="rounded-lg bg-accent-start px-3 py-1.5 text-xs font-bold text-on-accent transition hover:bg-accent-hover">Sign up</a>
-            <button type="button" id="join-bar-dismiss" aria-label="Dismiss"
-                    class="flex h-8 w-8 items-center justify-center rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary">
+            {% url 'accounts:signup' as join_bar_signup_url %}
+            {% button variant="primary" size="md" href=join_bar_signup_url %}Sign up{% endbutton %}
+            {% button variant="ghost" size="icon" id="join-bar-dismiss" aria_label="Dismiss" %}
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                 </svg>
-            </button>
+            {% endbutton %}
         </div>
     </div>
     <script>
@@ -667,11 +666,22 @@
                 var form = event.target;
                 if (form.hasAttribute('hx-post') || form.hasAttribute('hx-get') || form.hasAttribute('hx-put') || form.hasAttribute('hx-patch') || form.hasAttribute('hx-delete')) return;
                 var submitter = event.submitter;
-                if (submitter) {
-                    submitter.classList.add('is-loading');
-                } else {
-                    form.classList.add('is-loading');
-                }
+                var target = submitter || form;
+                target.classList.add('is-loading');
+                target.setAttribute('aria-busy', 'true');
+            });
+
+            document.body.addEventListener('htmx:beforeRequest', function (event) {
+                var el = event.target;
+                if (!el.classList || (!el.classList.contains('btn') && !el.classList.contains('chip'))) return;
+                el.classList.add('is-loading');
+                el.setAttribute('aria-busy', 'true');
+            });
+            document.body.addEventListener('htmx:afterRequest', function (event) {
+                var el = event.target;
+                if (!el.classList || (!el.classList.contains('btn') && !el.classList.contains('chip'))) return;
+                el.classList.remove('is-loading');
+                el.removeAttribute('aria-busy');
             });
         })();
     </script>

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
 {% load seo_tags %}
+{% load ui_tags %}
 
 {% block title %}{{ game.title }} | GameKiro{% endblock %}
 
@@ -52,16 +53,16 @@
             </div>
         </div>
         {% if user.is_authenticated %}
-        <a href="#review-form" class="mt-4 flex h-11 w-full items-center justify-center rounded-lg bg-accent-start text-sm font-bold text-on-accent transition hover:bg-accent-hover sm:hidden">
+        {% button variant="primary" size="md" href="#review-form" css_class="mt-4 w-full sm:hidden" %}
             {% if user_review %}Edit Review{% else %}Write a Review{% endif %}
-        </a>
+        {% endbutton %}
         {% endif %}
     </section>
 
     {% if game.description %}
     <div class="order-4 sm:order-3">
         <div id="game-description" class="line-clamp-4 whitespace-pre-line text-text-primary sm:line-clamp-none">{{ game.description }}</div>
-        <button type="button" id="description-toggle" class="mt-2 hidden text-sm font-bold text-accent-end hover:underline sm:hidden">Read more</button>
+        {% button variant="ghost" size="sm" id="description-toggle" css_class="mt-2 hidden sm:hidden" %}Read more{% endbutton %}
     </div>
     <script>
         (function () {
@@ -82,9 +83,9 @@
         <div class="flex items-center justify-between">
             <h2 class="text-2xl font-bold text-text-primary">Reviews</h2>
             {% if user.is_authenticated %}
-                <a href="#review-form" class="inline-flex rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
+                {% button variant="primary" size="md" href="#review-form" %}
                     {% if user_review %}Edit Review{% else %}Write Review{% endif %}
-                </a>
+                {% endbutton %}
             {% endif %}
         </div>
 
@@ -106,7 +107,7 @@
                         {% if review_form.body.errors %}<div class="text-sm text-danger">{{ review_form.body.errors }}</div>{% endif %}
                     </div>
                 </div>
-                <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">{% if user_review %}Save Review{% else %}Submit Review{% endif %}</button>
+                {% button variant="primary" size="md" type="submit" %}{% if user_review %}Save Review{% else %}Submit Review{% endif %}{% endbutton %}
             </form>
         </div>
         {% endif %}
@@ -146,7 +147,7 @@
                             <option value="{{ value }}">{{ label }}</option>
                             {% endfor %}
                         </select>
-                        <button type="submit" class="text-xs text-text-secondary underline underline-offset-2 hover:text-text-primary">Report</button>
+                        {% button variant="ghost" size="sm" type="submit" %}Report{% endbutton %}
                     </form>
                     {% endif %}
                 </article>

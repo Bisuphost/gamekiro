@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load marketplace_tags %}
+{% load ui_tags %}
 
 {% block title %}Order {{ order.reference }} | Store Admin{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
@@ -14,20 +15,16 @@
     <div class="flex flex-wrap gap-3">
         <form method="post" action="{% url 'marketplace:manage_order_redrive' order.reference %}">
             {% csrf_token %}
-            <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-bold text-text-primary hover:bg-surface">
-                Re-drive fulfilment
-            </button>
+            {% button variant="secondary" size="sm" type="submit" %}Re-drive fulfilment{% endbutton %}
         </form>
         {% if refundable_minor %}
         <form method="post" action="{% url 'marketplace:manage_order_refund' order.reference %}" class="flex items-center gap-2">
             {% csrf_token %}
             <input type="number" name="amount_minor" placeholder="Amount (minor units)" value="{{ refundable_minor }}" max="{{ refundable_minor }}"
-                   class="w-40 rounded-lg border border-border-input bg-surface px-2 py-1.5 text-xs text-text-primary">
+                   class="h-9 w-40 rounded-lg border border-border-input bg-surface px-2 text-xs text-text-primary">
             <input type="text" name="reason" placeholder="Reason"
-                   class="w-40 rounded-lg border border-border-input bg-surface px-2 py-1.5 text-xs text-text-primary">
-            <button type="submit" class="rounded-lg border border-border-subtle px-3 py-1.5 text-xs font-bold text-text-primary hover:bg-surface">
-                Refund &middot; up to {{ refundable_minor|money:order.currency }}
-            </button>
+                   class="h-9 w-40 rounded-lg border border-border-input bg-surface px-2 text-xs text-text-primary">
+            {% button variant="secondary" size="sm" type="submit" %}Refund &middot; up to {{ refundable_minor|money:order.currency }}{% endbutton %}
         </form>
         {% endif %}
     </div>

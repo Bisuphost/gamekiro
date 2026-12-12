@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
 {% load seo_tags %}
+{% load ui_tags %}
 
 {% block title %}{{ thread.title }} | GameKiro Forum{% endblock %}
 
@@ -70,10 +71,10 @@
 
 <div class="mb-1 flex flex-wrap items-center gap-2">
     {% if thread.is_pinned %}
-    <span class="spotlight-panel inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium text-accent-end">Pinned</span>
+    <span class="chip is-selected">Pinned</span>
     {% endif %}
     {% if thread.is_locked %}
-    <span class="inline-flex items-center rounded-full bg-surface-elevated px-2 py-0.5 text-xs font-medium text-text-secondary">Locked</span>
+    <span class="chip">Locked</span>
     {% endif %}
     <h1 class="font-display text-2xl font-bold tracking-tight text-text-primary">{{ thread.title }}</h1>
 </div>
@@ -103,7 +104,7 @@
                     <option value="{{ value }}">{{ label }}</option>
                     {% endfor %}
                 </select>
-                <button type="submit" class="text-xs text-text-secondary underline underline-offset-2 hover:text-text-primary">Report</button>
+                {% button type="submit" variant="ghost" size="sm" %}Report{% endbutton %}
             </form>
             {% endif %}
         </div>
@@ -150,13 +151,13 @@
         {% endif %}
         {% endfor %}
         {% include "components/rich_text_field.html" with field=reply_form.body placeholder="Write a reply..." %}
-        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">Reply</button>
+        {% button type="submit" variant="primary" size="md" css_class="w-full sm:w-auto" %}Reply{% endbutton %}
     </form>
     {% else %}
-    <a href="{% url 'login' %}?next={{ request.path }}"
-       class="flex h-11 w-full items-center justify-center rounded-lg bg-accent-start px-4 text-sm font-bold text-on-accent transition hover:bg-accent-hover sm:inline-flex sm:h-auto sm:w-auto sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:font-normal sm:text-text-secondary sm:underline sm:underline-offset-2 sm:hover:text-text-primary">
-        Log in to reply
-    </a>
+    {% url 'login' as login_url %}
+    {% with login_next_url=login_url|add:"?next="|add:request.path %}
+    {% button variant="primary" size="md" href=login_next_url css_class="w-full sm:w-auto sm:bg-none sm:shadow-none sm:px-0 sm:font-normal sm:text-text-secondary sm:underline sm:underline-offset-2 sm:hover:text-text-primary" %}Log in to reply{% endbutton %}
+    {% endwith %}
     {% endif %}
 </div>
 
@@ -164,9 +165,12 @@
 <div data-sticky-bar class="fixed inset-x-0 z-30 border-t border-border-subtle bg-bg-base px-4 py-3 shadow-lg sm:hidden"
      style="bottom: calc(67px + env(safe-area-inset-bottom))">
     {% if reply_form %}
-    <a href="#reply-form" class="flex h-11 w-full items-center justify-center rounded-lg bg-accent-start text-sm font-bold text-on-accent transition hover:bg-accent-hover">Reply</a>
+    {% button variant="primary" size="md" href="#reply-form" css_class="w-full" %}Reply{% endbutton %}
     {% else %}
-    <a href="{% url 'login' %}?next={{ request.path }}" class="flex h-11 w-full items-center justify-center rounded-lg bg-accent-start text-sm font-bold text-on-accent transition hover:bg-accent-hover">Log in to reply</a>
+    {% url 'login' as login_url %}
+    {% with login_next_url=login_url|add:"?next="|add:request.path %}
+    {% button variant="primary" size="md" href=login_next_url css_class="w-full" %}Log in to reply{% endbutton %}
+    {% endwith %}
     {% endif %}
 </div>
 {% endif %}

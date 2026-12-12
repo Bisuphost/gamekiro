@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load seo_tags %}
+{% load ui_tags %}
 
 {% block title %}{{ tournament.title }} | GameKiro Tournaments{% endblock %}
 
@@ -51,7 +52,7 @@
         {% if not tournament.is_cancelled and not tournament.is_past %}
         <form method="post" action="{% url 'tournaments:tournament_cancel' tournament.slug %}">
             {% csrf_token %}
-            <button type="submit" class="text-danger underline underline-offset-2 transition hover:opacity-80">Cancel</button>
+            {% button variant="danger" size="sm" type="submit" %}Cancel{% endbutton %}
         </form>
         {% endif %}
     </div>
@@ -111,23 +112,27 @@
 
 <div class="flex items-center gap-3">
     {% if not user.is_authenticated %}
-    <a href="{% url 'login' %}?next={{ request.path }}"
-       class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
+    {% url 'login' as login_url %}
+    {% with next_enc=request.path|urlencode %}
+    {% with login_with_next=login_url|add:"?next="|add:next_enc %}
+    {% button variant="primary" size="lg" href=login_with_next css_class="w-full sm:w-auto" %}
         Log in to join
-    </a>
+    {% endbutton %}
+    {% endwith %}
+    {% endwith %}
     {% elif is_participant %}
-    <form method="post" action="{% url 'tournaments:tournament_leave' tournament.slug %}">
+    <form method="post" action="{% url 'tournaments:tournament_leave' tournament.slug %}" class="w-full sm:w-auto">
         {% csrf_token %}
-        <button type="submit" class="rounded-lg border border-border-subtle px-4 py-2 text-sm font-medium text-text-primary transition hover:bg-surface">
+        {% button variant="secondary" size="md" type="submit" css_class="w-full sm:w-auto" %}
             Leave tournament
-        </button>
+        {% endbutton %}
     </form>
     {% elif tournament.is_joinable %}
-    <form method="post" action="{% url 'tournaments:tournament_join' tournament.slug %}">
+    <form method="post" action="{% url 'tournaments:tournament_join' tournament.slug %}" class="w-full sm:w-auto">
         {% csrf_token %}
-        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
+        {% button variant="primary" size="lg" type="submit" css_class="w-full sm:w-auto" %}
             Join tournament
-        </button>
+        {% endbutton %}
     </form>
     {% else %}
     <span class="text-sm text-text-secondary">

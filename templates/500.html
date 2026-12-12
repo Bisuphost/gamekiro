@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load ui_tags %}
 
 {% block title %}Server error{% endblock %}
 
@@ -10,9 +11,8 @@
         We're having trouble processing your request. Please try again later.
     </p>
     <div class="mt-8">
-        <a href="{% url 'core:home' %}" class="inline-flex rounded-lg bg-accent-start px-5 py-3 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
-            Go home
-        </a>
+        {% url 'core:home' as home_url %}
+        {% button variant="primary" size="md" href=home_url %}Go home{% endbutton %}
     </div>
 </div>
 {% endblock %}

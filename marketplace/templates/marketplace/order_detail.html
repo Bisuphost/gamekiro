@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load marketplace_tags %}
+{% load ui_tags %}
 
 {% block title %}Order {{ order.reference }} | GameKiro Store{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
@@ -25,9 +26,11 @@
     <form method="post" action="{% url 'marketplace:order_pay' order.reference %}" class="glass-panel space-y-3 rounded-xl border border-border-subtle/60 p-4">
         {% csrf_token %}
         {% include "marketplace/_payment_method_picker.html" %}
-        <button type="submit" {% if not payment_providers %}disabled{% endif %} class="w-full rounded-lg bg-accent-start px-4 py-3 text-sm font-bold text-on-accent transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50">
-            Pay now &middot; {{ order.total_minor|money:order.currency }}
-        </button>
+        {% if not payment_providers %}
+        {% button variant="primary" size="lg" type="submit" disabled=True css_class="w-full" %}Pay now &middot; {{ order.total_minor|money:order.currency }}{% endbutton %}
+        {% else %}
+        {% button variant="primary" size="lg" type="submit" css_class="w-full" %}Pay now &middot; {{ order.total_minor|money:order.currency }}{% endbutton %}
+        {% endif %}
         {% if order.reservation_expires_at %}<p class="text-xs text-text-secondary">Your items are reserved until {{ order.reservation_expires_at|date:"P" }}.</p>{% endif %}
     </form>
     {% endif %}
@@ -52,7 +55,7 @@
                     <form method="post" action="{% url 'marketplace:library_reveal' item.entitlement.pk %}"
                           hx-post="{% url 'marketplace:library_reveal' item.entitlement.pk %}" hx-target="#reveal-{{ item.pk }}" hx-swap="innerHTML">
                         {% csrf_token %}
-                        <button type="submit" class="mt-1 text-xs text-accent-end hover:underline">Reveal key</button>
+                        {% button variant="ghost" size="sm" type="submit" css_class="mt-1" %}Reveal key{% endbutton %}
                     </form>
                     <div id="reveal-{{ item.pk }}"></div>
                     {% endif %}

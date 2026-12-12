@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load ui_tags %}
 
 {% block title %}Verify your email | GameKiro Store{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
@@ -12,9 +13,7 @@
     </p>
     <form method="post" action="{% url 'marketplace:verify_email_resend' %}">
         {% csrf_token %}
-        <button type="submit" class="inline-flex rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
-            Resend verification email
-        </button>
+        {% button variant="primary" size="md" type="submit" %}Resend verification email{% endbutton %}
     </form>
     <a href="{% url 'core:home' %}" class="block text-xs text-text-secondary hover:underline">Back to GameKiro</a>
 </div>

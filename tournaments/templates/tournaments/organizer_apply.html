@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
+{% load ui_tags %}
 
 {% block title %}Become a tournament organizer{% endblock %}
 
@@ -32,9 +33,9 @@
         {% endfor %}
     </div>
     {% endfor %}
-    <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
+    {% button variant="primary" size="lg" type="submit" css_class="w-full sm:w-auto" %}
         Submit application
-    </button>
+    {% endbutton %}
 </form>
 {% endif %}
 {% endblock %}

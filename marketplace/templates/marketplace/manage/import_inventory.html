@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
+{% load ui_tags %}
 
 {% block title %}Import Inventory | GameKiro{% endblock %}
 {% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
@@ -17,9 +18,7 @@
             {% if field.errors %}<p class="mt-1 text-xs text-danger">{{ field.errors|join:", " }}</p>{% endif %}
         </div>
         {% endfor %}
-        <button type="submit" class="rounded-lg bg-accent-start px-4 py-2 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
-            Import keys
-        </button>
+        {% button variant="primary" size="md" type="submit" %}Import keys{% endbutton %}
     </form>
 
     <div class="glass-panel rounded-xl border border-border-subtle/60 p-4">
