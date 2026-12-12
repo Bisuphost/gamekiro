@@ -30,3 +30,6 @@ db.sqlite3-journal
 # Tooling caches
 .pytest_cache/
 .ruff_cache/
+
+# Playwright MCP debug artifacts
+.playwright-mcp/
