@@ -19,7 +19,7 @@ reputation/           KarmaEvent, KarmaScore
 gamification/         Badge, UserBadge
 games/                Platform, Game, Review
 static_src/           Tailwind input.css
-static/css/           Tailwind build output (generated, not committed)
+static/css/           Tailwind build output (generated, committed alongside input.css)
 ```
 
 Every app past `core` and `accounts` is still an empty scaffold — no models/views/templates
