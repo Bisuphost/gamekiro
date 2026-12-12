@@ -1,0 +1,29 @@
+{% extends "auth_base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Finish signing up{% endblock %}
+{% block heading %}Finish signing up{% endblock %}
+{% block subheading %}<p class="mt-1.5 text-sm text-text-secondary">Continuing as {{ email }}</p>{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="mb-5 flex items-start gap-2">
+        {{ form.agree_to_terms|add_class:"mt-0.5 h-4 w-4 shrink-0 rounded border-border-input bg-surface focus:outline-none focus:ring-2 focus:ring-accent-end" }}
+        <label for="{{ form.agree_to_terms.id_for_label }}" class="text-sm text-text-secondary">
+            I am at least 13 years old and I agree to the
+            <a href="{% url 'core:terms' %}" target="_blank" rel="noopener" class="underline hover:text-text-primary">Terms of Service</a>
+            and
+            <a href="{% url 'core:privacy' %}" target="_blank" rel="noopener" class="underline hover:text-text-primary">Privacy Policy</a>.
+        </label>
+    </div>
+    {% for error in form.agree_to_terms.errors %}<p class="mb-4 text-sm text-danger">{{ error }}</p>{% endfor %}
+    <button type="submit" class="w-full rounded-lg bg-accent-start py-2.5 text-sm font-bold text-on-accent transition hover:bg-accent-hover">
+        Create account
+    </button>
+</form>
+<div class="mt-6 text-center text-sm">
+    <a href="{% url 'accounts:signup' %}" class="font-medium text-text-primary underline underline-offset-2 hover:text-accent-end">Cancel</a>
+</div>
+{% endblock %}

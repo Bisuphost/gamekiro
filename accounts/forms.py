@@ -20,6 +20,14 @@ class SignupForm(UserCreationForm):
         fields = ["username", "email", "password1", "password2"]
 
 
+class GoogleSignupConfirmForm(forms.Form):
+    agree_to_terms = forms.BooleanField(
+        required=True,
+        label="I am at least 13 years old and I agree to the Terms of Service and Privacy Policy.",
+        error_messages={"required": "You must confirm your age and agree to continue."},
+    )
+
+
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile

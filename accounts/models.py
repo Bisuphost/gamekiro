@@ -20,9 +20,21 @@ class Profile(TimestampedModel):
     website = models.URLField(blank=True)
     other_links = models.URLField(blank=True)
     terms_accepted_at = models.DateTimeField(null=True, blank=True)
+    onboarding_dismissed_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         return self.user.username
+
+
+class GoogleIdentity(TimestampedModel):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="google_identity"
+    )
+    google_sub = models.CharField(max_length=255, unique=True)
+    email = models.EmailField()
+
+    def __str__(self):
+        return f"GoogleIdentity({self.user})"
 
 
 class ProfileGame(TimestampedModel):

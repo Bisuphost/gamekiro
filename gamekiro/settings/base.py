@@ -18,6 +18,12 @@ EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.
 SITE_URL = env("SITE_URL", default="http://localhost:8000")
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 
+# --- Google sign-in -------------------------------------------------------------
+# "Continue with Google" is hidden on the login/signup pages whenever either of
+# these is unset — see accounts/google_oauth.py for the OAuth flow.
+GOOGLE_OAUTH_CLIENT_ID = env("GOOGLE_OAUTH_CLIENT_ID", default=None)
+GOOGLE_OAUTH_CLIENT_SECRET = env("GOOGLE_OAUTH_CLIENT_SECRET", default=None)
+
 
 DJANGO_APPS = [
     "django.contrib.admin",
